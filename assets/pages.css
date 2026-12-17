@@ -1,0 +1,284 @@
+/* =========================================================
+   pages.css — habillage des pages internes
+   Services · À propos · Notre réseau · Contact
+   ========================================================= */
+
+/* ---------- 1. Bandeau de page (page-hero) ---------- */
+.page-hero,
+.pagehead,
+.hero--page {
+  position: relative;
+  padding: clamp(92px, 13vh, 148px) 0 clamp(46px, 6vh, 70px);
+  overflow: hidden;
+  background:
+    radial-gradient(900px 420px at 12% -10%, rgba(22,38,92,.55), transparent 70%),
+    radial-gradient(700px 380px at 88% 0%, rgba(255,199,44,.07), transparent 70%),
+    var(--navy-950, #050A18);
+  border-bottom: 1px solid rgba(255, 199, 44, .10);
+}
+.page-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255,255,255,.028) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.028) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(70% 70% at 50% 30%, #000 40%, transparent 100%);
+  -webkit-mask-image: radial-gradient(70% 70% at 50% 30%, #000 40%, transparent 100%);
+  pointer-events: none;
+}
+.page-hero > .container,
+.pagehead > .container { position: relative; z-index: 2; }
+
+/* Fil d'Ariane */
+.breadcrumb,
+.crumbs,
+.page-hero nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  list-style: none;
+  margin: 0 0 18px;
+  padding: 0;
+  font-size: 12px;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--muted, #9AA7C7);
+}
+.breadcrumb li + li::before,
+.crumbs li + li::before { content: "/"; margin-right: 10px; opacity: .45; }
+.breadcrumb li:last-child,
+.crumbs li:last-child { color: var(--gold, #FFC72C); font-weight: 700; }
+.breadcrumb a, .crumbs a { color: var(--muted, #9AA7C7); text-decoration: none; transition: color .25s; }
+.breadcrumb a:hover, .crumbs a:hover { color: #fff; }
+
+/* Titre + chapeau */
+.page-hero h1,
+.pagehead h1 {
+  font-family: "Sora", system-ui, sans-serif;
+  font-weight: 800;
+  font-size: clamp(32px, 4.6vw, 58px);
+  line-height: 1.05;
+  letter-spacing: -.02em;
+  margin: 0 0 14px;
+  color: #fff;
+}
+.page-hero p,
+.pagehead p {
+  max-width: 58ch;
+  font-size: clamp(15px, 1.3vw, 18px);
+  line-height: 1.65;
+  color: var(--muted, #9AA7C7);
+}
+
+/* ---------- 2. Cartes génériques (services / valeurs) ---------- */
+#svc-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+  gap: 18px;
+  counter-reset: pg;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.pg-card {
+  position: relative;
+  counter-increment: pg;
+  padding: 30px 26px 26px;
+  border-radius: var(--radius, 18px);
+  border: 1px solid rgba(255, 255, 255, .07);
+  background:
+    linear-gradient(160deg, rgba(22, 38, 92, .38), rgba(7, 13, 34, .72));
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  transition:
+    transform .45s cubic-bezier(.2, .8, .2, 1),
+    border-color .35s ease,
+    box-shadow .45s ease;
+  will-change: transform;
+}
+.pg-card::before {
+  content: counter(pg, decimal-leading-zero);
+  position: absolute;
+  top: 16px;
+  right: 22px;
+  font-family: "Sora", system-ui, sans-serif;
+  font-weight: 800;
+  font-size: 40px;
+  line-height: 1;
+  color: rgba(255, 199, 44, .13);
+  transition: color .35s ease;
+  pointer-events: none;
+}
+.pg-card::after {
+  content: "";
+  position: absolute;
+  left: 26px;
+  bottom: 0;
+  width: 0;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--gold-600, #E8A900), var(--gold, #FFC72C));
+  transition: width .5s cubic-bezier(.2, .8, .2, 1);
+}
+.pg-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(255, 199, 44, .34);
+  box-shadow: 0 26px 60px -28px rgba(0, 0, 0, .85), 0 0 0 1px rgba(255, 199, 44, .12);
+}
+.pg-card:hover::before { color: rgba(255, 199, 44, .35); }
+.pg-card:hover::after { width: calc(100% - 52px); }
+
+.pg-card h3, .pg-card h4 {
+  font-family: "Sora", system-ui, sans-serif;
+  font-size: 19px;
+  font-weight: 700;
+  margin: 0 0 10px;
+  color: #fff;
+  padding-right: 56px;
+}
+.pg-card p { color: var(--muted, #9AA7C7); line-height: 1.7; font-size: 14.5px; margin: 0; }
+
+/* ---------- 3. Tableau des 12 corridors (notre réseau) ---------- */
+#corr {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border-radius: var(--radius, 18px);
+  border: 1px solid rgba(255, 255, 255, .07);
+  background: linear-gradient(160deg, rgba(22, 38, 92, .28), rgba(7, 13, 34, .7));
+}
+#corr table { width: 100%; min-width: 620px; border-collapse: collapse; }
+#corr thead th {
+  padding: 16px 20px;
+  text-align: left;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--gold, #FFC72C);
+  background: rgba(255, 199, 44, .05);
+  border-bottom: 1px solid rgba(255, 199, 44, .22);
+  white-space: nowrap;
+}
+#corr tbody td {
+  padding: 16px 20px;
+  font-size: 14.5px;
+  color: var(--muted, #9AA7C7);
+  border-bottom: 1px solid rgba(255, 255, 255, .05);
+  transition: color .25s ease;
+}
+#corr tbody tr:last-child td { border-bottom: 0; }
+#corr tbody tr { transition: background .3s ease; }
+#corr tbody tr:hover { background: rgba(255, 199, 44, .055); }
+#corr tbody tr:hover td { color: #fff; }
+#corr tbody td:first-child {
+  position: relative;
+  color: #fff;
+  font-weight: 600;
+  padding-left: 26px;
+}
+#corr tbody td:first-child::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 3px;
+  height: 0;
+  border-radius: 3px;
+  background: var(--gold, #FFC72C);
+  transform: translateY(-50%);
+  transition: height .3s ease;
+}
+#corr tbody tr:hover td:first-child::before { height: 22px; }
+
+/* ---------- 4. Contact : infos + formulaire ---------- */
+.info-card {
+  padding: 26px 24px;
+  border-radius: var(--radius, 18px);
+  border: 1px solid rgba(255, 255, 255, .07);
+  background: linear-gradient(160deg, rgba(22, 38, 92, .34), rgba(7, 13, 34, .72));
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  transition: border-color .35s ease, transform .45s cubic-bezier(.2, .8, .2, 1);
+}
+.info-card:hover { border-color: rgba(255, 199, 44, .3); transform: translateY(-4px); }
+.info-card h4, .info-card strong {
+  font-family: "Sora", system-ui, sans-serif;
+  color: #fff;
+  letter-spacing: .04em;
+}
+
+.form input,
+.form textarea,
+.form select,
+.qform input,
+.qform textarea,
+.qform select {
+  width: 100%;
+  padding: 14px 16px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, .10);
+  background: rgba(5, 10, 24, .55);
+  color: #fff;
+  font-size: 14.5px;
+  transition: border-color .25s ease, box-shadow .25s ease, background .25s ease;
+}
+.form input::placeholder,
+.form textarea::placeholder,
+.qform input::placeholder,
+.qform textarea::placeholder { color: rgba(154, 167, 199, .65); }
+.form input:focus,
+.form textarea:focus,
+.form select:focus,
+.qform input:focus,
+.qform textarea:focus,
+.qform select:focus {
+  outline: none;
+  border-color: rgba(255, 199, 44, .65);
+  background: rgba(10, 20, 48, .8);
+  box-shadow: 0 0 0 4px rgba(255, 199, 44, .12);
+}
+.form label,
+.qform label {
+  display: block;
+  margin-bottom: 7px;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--muted, #9AA7C7);
+}
+
+/* Carte Google Maps */
+.map, .contact-map, #map, .gmap {
+  border-radius: var(--radius, 18px);
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, .08);
+  box-shadow: 0 30px 70px -34px rgba(0, 0, 0, .9);
+  filter: saturate(.85) contrast(1.05);
+  transition: filter .5s ease;
+}
+.map:hover, .contact-map:hover, #map:hover, .gmap:hover { filter: saturate(1) contrast(1); }
+
+/* ---------- 5. Apparition au scroll ---------- */
+.pg-reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity .7s cubic-bezier(.2, .8, .2, 1), transform .7s cubic-bezier(.2, .8, .2, 1);
+}
+.pg-reveal.is-in { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .pg-reveal { opacity: 1; transform: none; transition: none; }
+  .pg-card, .info-card { transition: none; }
+  .pg-card:hover, .info-card:hover { transform: none; }
+}
+
+/* ---------- 6. Mobile ---------- */
+@media (max-width: 600px) {
+  #svc-list { grid-template-columns: 1fr; }
+  .pg-card { padding: 24px 20px 22px; }
+  .pg-card::before { font-size: 32px; }
+}
