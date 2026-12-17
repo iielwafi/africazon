@@ -14,8 +14,8 @@
   let lang = "en";
   const t = (k) => (D[k] ? D[k][LANGS.indexOf(lang)] : k);
 
-  const WA = "212626636640";
-  const MAIL = "miloelwafi@gmail.com";
+  const WA = "212662610414";
+  const MAIL = "m.ouahbi@africazonlogistics.com";
   const SVC_IDS = ["s1", "s2", "s3", "s4", "s5", "s6", "s7"];
   const NAV = [
     ["index.html", "nav.home", "Home"],
@@ -64,7 +64,7 @@
 <aside class="drawer" id="drawer" data-aria="ui.mobileMenu">
   ${NAV.map((n) => `<a class="dlink" href="${n[0]}" data-t="${n[1]}">${n[2]}</a>`).join("")}
   <div class="drawer__contact">
-    <a href="https://wa.me/${WA}">+212 626 636 640</a>
+    <a href="https://wa.me/${WA}">+212 662 610 414</a>
     <a href="mailto:${MAIL}">${MAIL}</a>
     <span data-t="contact.city">Tangier, Morocco</span>
   </div>
@@ -91,7 +91,7 @@
         <h4 data-t="f.contact">Contact</h4>
         <ul>
           <li data-t="contact.addr">Immeuble Warda N3, Ave Abi Lhassan Chadili, Tangier, Morocco</li>
-          <li><a href="https://wa.me/${WA}">+212 626 636 640</a></li>
+          <li><a href="https://wa.me/${WA}">+212 662 610 414</a></li>
           <li><a href="mailto:${MAIL}">${MAIL}</a></li>
         </ul>
       </div>
