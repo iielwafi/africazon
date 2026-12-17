@@ -1,117 +1,82 @@
-/* ============================================================
-   AFRICAZON — Home v3 : clés `ix.*` (EN / FR / RO)
-   Doit être chargé APRÈS i18n.js et AVANT site.js.
-   ============================================================ */
-(function (root) {
-  "use strict";
-  const M = root.AZ_I18N || (root.AZ_I18N = {});
-  const add = (k, en, fr, ro) => {
-    if (!M[k]) M[k] = [en, fr, ro];
-  };
+/* i18n-index.js — page d'accueil [EN, FR, RO] */
+window.AZ_I18N = window.AZ_I18N || {};
+Object.assign(window.AZ_I18N, {
 
-  /* --- HERO --- */
-  add("ix.eyebrow", "Tangier · Morocco", "Tanger · Maroc", "Tanger · Maroc");
-  add("ix.h1a", "Connecting Africa", "Connecter l'Afrique", "Conectăm Africa");
-  add("ix.h1b", "to the World.", "au monde.", "cu restul lumii.");
-  add("ix.slogan",
+  "ix.eyebrow":  ["Tangier · Morocco", "Tanger · Maroc", "Tanger · Maroc"],
+  "ix.h1a":      ["Connecting Africa", "Connecter l'Afrique", "Conectăm Africa"],
+  "ix.h1b":      ["to the World.", "au monde.", "la lume."],
+  "ix.slogan":   [
     "Reliable transport. Intelligent logistics. Global reach.",
     "Transport fiable. Logistique intelligente. Portée mondiale.",
-    "Transport fiabil. Logistică inteligentă. Acoperire globală.");
-  add("ix.badgeSub", "Years · Tangier HQ", "Ans · siège Tanger", "Ani · sediu Tanger");
+    "Transport fiabil. Logistică inteligentă. Acoperire globală."
+  ],
+  "ix.badgeSub": ["20+ years of experience", "20+ ans d'expérience", "20+ ani de experiență"],
+  "ix.s1l": ["Tanger Med — gateway to Europe", "Tanger Med — passerelle vers l'Europe", "Tanger Med — poartă spre Europa"],
+  "ix.s2l": ["Container terminal", "Terminal à conteneurs", "Terminal de containere"],
+  "ix.s3l": ["Air freight", "Fret aérien", "Transport aerian"],
+  "ix.s4l": ["Road transport", "Transport routier", "Transport rutier"],
 
-  /* --- STATS LABELS --- */
-  add("ix.s1l", "Years of experience", "Ans d'expérience", "Ani de experiență");
-  add("ix.s2l", "Logistics corridors", "Corridors logistiques", "Coridoare logistice");
-  add("ix.s3l", "Integrated services", "Services intégrés", "Servicii integrate");
-  add("ix.s4l", "Service families", "Familles de services", "Familii de servicii");
+  "ix.services": ["Explore our services", "Explorer nos services", "Descoperă serviciile"],
+  "ix.quote":    ["Request a Quote", "Demander un devis", "Cere o ofertă"],
+  "ix.wa":       ["WhatsApp", "WhatsApp", "WhatsApp"],
 
-  /* --- CTA / LIENS --- */
-  add("ix.quote", "Request a Quote", "Demander un devis", "Solicită o ofertă");
-  add("ix.services", "Explore Our Services", "Explorer nos services", "Descoperă serviciile");
-  add("ix.wa", "Chat on WhatsApp", "Discuter sur WhatsApp", "Scrie-ne pe WhatsApp");
+  "ix.whyEyebrow": ["Why AFRICAZON", "Pourquoi AFRICAZON", "De ce AFRICAZON"],
+  "ix.whyTitle":   ["Built for performance.", "Conçus pour la performance.", "Construiți pentru performanță."],
+  "ix.whyLead":    [
+    "More than 20 years of field experience, one single contact, and a network reaching Africa, Europe and beyond.",
+    "Plus de 20 ans de terrain, un interlocuteur unique, et un réseau qui atteint l'Afrique, l'Europe et au-delà.",
+    "Peste 20 de ani de experiență pe teren, un singur contact și o rețea care ajunge în Africa, Europa și dincolo."
+  ],
+  "ix.why1t": ["Years of experience", "Ans d'expérience", "Ani de experiență"],
+  "ix.why1d": ["International transport, customs and supply chain expertise built in the field.",
+               "Expertise du transport international, de la douane et de la supply chain, construite sur le terrain.",
+               "Expertiză în transport internațional, vamă și supply chain, construită pe teren."],
+  "ix.why2t": ["Main corridors", "Corridors principaux", "Coridoare principale"],
+  "ix.why2d": ["Europe, North and West Africa, Asia and the Americas served from Tangier.",
+               "Europe, Afrique du Nord et de l'Ouest, Asie et Amériques desservies depuis Tanger.",
+               "Europa, Africa de Nord și de Vest, Asia și Americile, deservite din Tanger."],
+  "ix.why3t": ["Logistics services", "Services logistiques", "Servicii logistice"],
+  "ix.why3d": ["Road, express, sea, air, customs, warehousing and consulting — under one roof.",
+               "Routier, express, maritime, aérien, douane, entreposage et conseil — sous un même toit.",
+               "Rutier, expres, maritim, aerian, vamă, depozitare și consultanță — sub același acoperiș."],
+  "ix.why4t": ["Families of expertise", "Familles d'expertise", "Familii de expertiză"],
+  "ix.why4d": ["Transport, compliance and distribution — three coordinated families of expertise.",
+               "Transport, conformité et distribution — trois familles d'expertise coordonnées.",
+               "Transport, conformitate și distribuție — trei familii de expertiză coordonate."],
 
-  /* --- WHY AFRICAZON --- */
-  add("ix.whyEyebrow", "Why AFRICAZON", "Pourquoi AFRICAZON", "De ce AFRICAZON");
-  add("ix.whyTitle",
-    "Built for performance. Rooted in Tangier.",
-    "Conçus pour la performance. Ancrés à Tanger.",
-    "Construiți pentru performanță. Ancoreați în Tanger.");
-  add("ix.whyLead",
-    "Two decades of leadership in international freight forwarding, delivered by a local team and a global corridor network.",
-    "Deux décennies d'expérience en transit international, portées par une équipe locale et un réseau mondial de corridors.",
-    "Două decenii de experiență în expediții internaționale, susținute de o echipă locală și o rețea globală de coridoare.");
-  add("ix.why1t", "20+ years of experience", "20+ ans d'expérience", "Peste 20 de ani de experiență");
-  add("ix.why1d",
-    "Leadership across road, ocean, air and supply-chain operations on three continents.",
-    "Expérience de direction en route, maritime, aérien et supply chain sur trois continents.",
-    "Experiență de leadership în rutier, maritim, aerian și supply chain pe trei continente.");
-  add("ix.why2t", "12 logistics corridors", "12 corridors logistiques", "12 coridoare logistice");
-  add("ix.why2d",
-    "Direct coverage from Europe to Africa, the Middle East, Asia and the Americas.",
-    "Couverture directe de l'Europe vers l'Afrique, le Moyen-Orient, l'Asie et les Amériques.",
-    "Acoperire directă din Europa către Africa, Orientul Mijlociu, Asia și Americile.");
-  add("ix.why3t", "7 integrated services", "7 services intégrés", "7 servicii integrate");
-  add("ix.why3d",
-    "Road, express, ocean, air, customs, warehousing and consulting — under one roof.",
-    "Route, express, maritime, aérien, douane, entreposage et conseil — sous un même toit.",
-    "Rutier, express, maritim, aerian, vamal, depozitare și consultanță — sub același acoperiș.");
-  add("ix.why4t", "Local expertise, global reach", "Expertise locale, portée mondiale", "Expertiză locală, acoperire globală");
-  add("ix.why4d",
-    "Tangier-based team, international network — seamless door-to-door execution.",
-    "Équipe basée à Tanger, réseau international — exécution porte-à-porte sans faille.",
-    "Echipă din Tanger, rețea internațională — execuție door-to-door fără cusur.");
+  "ix.solEyebrow": ["Our solutions", "Nos solutions", "Soluțiile noastre"],
+  "ix.solTitle":   ["Our Logistics Solutions", "Nos solutions logistiques", "Soluțiile noastre logistice"],
+  "ix.solLead":    ["From pickup to final delivery, one partner for the whole chain.",
+                    "De l'enlèvement à la livraison finale, un seul partenaire pour toute la chaîne.",
+                    "De la ridicare până la livrarea finală, un singur partener pentru tot lanțul."],
 
-  /* --- SOLUTIONS --- */
-  add("ix.solEyebrow",
-    "Transport · Freight forwarding · Consulting",
-    "Transport · Transit · Conseil",
-    "Transport · Expediere · Consultanță");
-  add("ix.solTitle", "Our Logistics Solutions", "Nos solutions logistiques", "Soluțiile noastre logistice");
-  add("ix.solLead",
-    "Six integrated solutions designed around your supply chain — from factory floor to final delivery.",
-    "Six solutions intégrées autour de votre supply chain — de l'usine à la livraison finale.",
-    "Șase soluții integrate, construite în jurul lanțului dvs. de aprovizionare — de la fabrică până la livrarea finală.");
+  "ix.sol1t": ["Road Transport", "Transport routier", "Transport rutier"],
+  "ix.sol1d": ["National and European distribution, FTL and LTL, with continuous tracking.",
+               "Distribution nationale et européenne, FTL et LTL, avec suivi continu.",
+               "Distribuție națională și europeană, FTL și LTL, cu urmărire continuă."],
+  "ix.sol2t": ["Express & Critical Transport", "Transport express & critique", "Transport expres & critic"],
+  "ix.sol2d": ["Accelerated handling of sensitive shipments, same-day pickup and delivery when urgency demands it.",
+               "Acheminement accéléré des envois sensibles, enlèvement et livraison le jour même quand l'urgence l'exige.",
+               "Gestionare accelerată a expedierilor sensibile, ridicare și livrare în aceeași zi când urgența o impune."],
+  "ix.sol3t": ["Sea Freight", "Fret maritime", "Transport maritim"],
+  "ix.sol3d": ["FCL and LCL containers via Tanger Med, Casablanca and international ports.",
+               "Conteneurs FCL et LCL via Tanger Med, Casablanca et les ports internationaux.",
+               "Containere FCL și LCL via Tanger Med, Casablanca și porturile internaționale."],
+  "ix.sol4t": ["Air Freight", "Fret aérien", "Transport aerian"],
+  "ix.sol4d": ["Express or consolidated air solutions through the main airport platforms.",
+               "Solutions aériennes express ou consolidées via les principales plateformes aéroportuaires.",
+               "Soluții aeriene expres sau consolidate prin principalele platforme aeroportuare."],
+  "ix.sol5t": ["Customs & Trade Compliance", "Douane & conformité commerciale", "Vamă & conformitate comercială"],
+  "ix.sol5d": ["Import/export clearance, document preparation and regulatory advice.",
+               "Dédouanement import/export, préparation documentaire et conseil réglementaire.",
+               "Vămuire import/export, pregătirea documentelor și consiliere de reglementare."],
+  "ix.sol6t": ["Warehousing & Distribution", "Entreposage & distribution", "Depozitare & distribuție"],
+  "ix.sol6d": ["Storage, flow management, order preparation and national distribution.",
+               "Stockage, gestion de flux, préparation de commandes et distribution nationale.",
+               "Depozitare, gestionarea fluxurilor, pregătirea comenzilor și distribuție națională."],
 
-  add("ix.sol1t", "Road Freight", "Fret routier", "Transport rutier");
-  add("ix.sol1d",
-    "FTL, LTL, groupage and mega trailers across Europe and Africa.",
-    "FTL, LTL, groupage et méga-remorques à travers l'Europe et l'Afrique.",
-    "FTL, LTL, groupage și mega-remorci în Europa și Africa.");
-
-  add("ix.sol2t", "Express & Time-Critical Transport", "Transport express et urgent", "Transport express și urgent");
-  add("ix.sol2d",
-    "Express vans, automotive emergency and door-to-door delivery.",
-    "Fourgons express, urgences automobile et livraison porte-à-porte.",
-    "Furgonete express, urgențe auto și livrare ușă-în-ușă.");
-
-  add("ix.sol3t", "Ocean Freight", "Fret maritime", "Transport maritim");
-  add("ix.sol3d",
-    "FCL, LCL and multimodal solutions through major ports.",
-    "FCL, LCL et solutions multimodales via les principaux ports.",
-    "FCL, LCL și soluții multimodale prin porturile majore.");
-
-  add("ix.sol4t", "Air Freight", "Fret aérien", "Transport aerian");
-  add("ix.sol4d",
-    "Priority and economy options, consolidation and airport handling.",
-    "Options prioritaires et économiques, consolidation et manutention aéroportuaire.",
-    "Opțiuni prioritare și economice, consolidare și manipulare aeroportuară.");
-
-  add("ix.sol5t", "Customs & Trade Compliance", "Douane et conformité commerciale", "Vamă și conformitate comercială");
-  add("ix.sol5d",
-    "T1/T2, certificates of origin and customs optimization.",
-    "T1/T2, certificats d'origine et optimisation douanière.",
-    "T1/T2, certificate de origine și optimizare vamală.");
-
-  add("ix.sol6t", "Warehousing & Distribution", "Entreposage et distribution", "Depozitare și distribuție");
-  add("ix.sol6d",
-    "Short and long-term storage, cross-docking and pick & pack.",
-    "Stockage court et long terme, cross-docking et pick & pack.",
-    "Depozitare pe termen scurt și lung, cross-docking și pick & pack.");
-
-  /* --- CTA BAND --- */
-  add("ix.ctaTitle", "Ready to move your freight?", "Prêt à expédier votre fret ?", "Gata să îți expediezi marfa?");
-  add("ix.ctaLead",
-    "Share the essentials: origin, destination, equipment and loading date. We'll come back with a tailored quote.",
-    "Indiquez l'essentiel : origine, destination, équipement et date de chargement. Nous revenons avec un devis sur mesure.",
-    "Spuneți-ne esențialul: origine, destinație, echipament și data încărcării. Revenim cu o ofertă personalizată.");
-})(window);
+  "ix.ctaTitle": ["A flow to organise?", "Un flux à organiser ?", "Un flux de organizat?"],
+  "ix.ctaLead":  ["Tell us the origin, destination and timing — we come back with a clear, all-inclusive answer.",
+                  "Dites-nous l'origine, la destination et le délai — nous revenons avec une réponse claire et tout compris.",
+                  "Spuneți-ne originea, destinația și termenul — revenim cu un răspuns clar, totul inclus."]
+});
