@@ -15,7 +15,7 @@
   const t = (k) => (D[k] ? D[k][LANGS.indexOf(lang)] : k);
 
   const WA = "212662610414";
-  const MAIL = "m.ouahbi@africazonlogistics.com";
+  const MAIL = "contact@africazonlogistics.com";
   const SVC_IDS = ["s1", "s2", "s3", "s4", "s5", "s6", "s7"];
   const NAV = [
     ["index.html", "nav.home", "Home"],
