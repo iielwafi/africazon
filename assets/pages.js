@@ -4,7 +4,7 @@
 
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  var MAIL_TO   = "contact@africazonlogistics.com";
+  var MAIL_TO   = "ielwafi281@gmail.com";
   var WA_NUMBER = "212662610414";
   var ENDPOINT  = "https://formsubmit.co/ajax/" + MAIL_TO;
 

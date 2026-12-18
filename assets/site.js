@@ -1,6 +1,6 @@
 /* ============================================================
    AFRICAZON LOGISTICS — Script principal (site multi-pages)
-   Langues : EN (défaut), FR, RO — textes dans assets/i18n.js
+   Langues : EN (défaut), FR, ES — textes dans assets/i18n.js
    ============================================================ */
 (() => {
   "use strict";
@@ -9,13 +9,13 @@
   const $$ = (s, c = document) => Array.from(c.querySelectorAll(s));
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const fine = matchMedia("(hover: hover) and (pointer: fine)").matches;
-  const LANGS = ["en", "fr", "ro"];
+  const LANGS = ["en", "fr", "es"];
   const D = window.AZ_I18N || {};
   let lang = "en";
   const t = (k) => (D[k] ? D[k][LANGS.indexOf(lang)] : k);
 
   const WA = "212662610414";
-  const MAIL = "contact@africazonlogistics.com";
+  const MAIL = "ielwafi281@gmail.com";
   const SVC_IDS = ["s1", "s2", "s3", "s4", "s5", "s6", "s7"];
   const NAV = [
     ["index.html", "nav.home", "Home"],
@@ -54,7 +54,7 @@
     <div class="lang" role="group" data-aria="ui.lang">
       <button type="button" data-lang="en" aria-label="English">EN</button>
       <button type="button" data-lang="fr" aria-label="Français">FR</button>
-      <button type="button" data-lang="ro" aria-label="Română">RO</button>
+      <button type="button" data-lang="es" aria-label="Español">ES</button>
     </div>
     <button class="btn btn--gold header__cta" data-quote data-t="cta.quote">Request a Quote</button>
     <button class="burger" aria-controls="drawer" aria-expanded="false" data-aria="ui.menu"><span></span><span></span><span></span></button>

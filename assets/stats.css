@@ -1,0 +1,193 @@
+/* =========================================================
+   stats.css v4 — AFRICAZON "Why"
+   Cartes photo + panneau verre + boucle "jeu de cartes"
+   ========================================================= */
+
+@property --ang { syntax: "<angle>"; initial-value: 0deg; inherits: false; }
+
+
+.az-stats{position:relative;padding:104px 0;overflow:hidden;isolation:isolate;
+  background:var(--navy-950,#050A18)}
+
+.az-stats__bg{position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:
+    radial-gradient(760px 360px at 8% -10%,rgba(255,199,44,.10),transparent 62%),
+    radial-gradient(820px 460px at 96% 112%,rgba(22,38,92,.55),transparent 66%)}
+.az-stats__bg::after{content:"";position:absolute;inset:0;
+  background-image:
+    linear-gradient(rgba(255,255,255,.022) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.022) 1px,transparent 1px);
+  background-size:72px 72px;
+  -webkit-mask-image:radial-gradient(78% 68% at 50% 40%,#000 28%,transparent 78%);
+          mask-image:radial-gradient(78% 68% at 50% 40%,#000 28%,transparent 78%)}
+
+.az-stats .container{position:relative;z-index:1}
+
+
+/* ---------- En-tête ---------- */
+.az-stats__head{max-width:660px;margin-bottom:56px}
+.az-stats.az-ready .az-stats__head{opacity:0;transform:translateY(22px);
+  transition:opacity .85s cubic-bezier(.2,.8,.2,1),
+             transform .85s cubic-bezier(.2,.8,.2,1)}
+.az-stats.az-ready .az-stats__head.is-in{opacity:1;transform:none}
+
+.az-stats__title{font:800 clamp(30px,4.2vw,52px)/1.08 "Sora",sans-serif;
+  color:var(--white);margin:14px 0 16px;letter-spacing:-.01em}
+.az-stats__title em{font-style:normal;
+  background:linear-gradient(115deg,var(--gold-soft),var(--gold) 50%,var(--gold-600));
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+.az-stats__lead{font:400 16px/1.7 "Inter",sans-serif;color:var(--muted);max-width:56ch}
+
+
+/* ---------- Grille (position:relative → référence du "deck") ---------- */
+.az-stats__grid{position:relative;display:grid;gap:22px;
+  grid-template-columns:repeat(4,1fr);perspective:1500px}
+@media(max-width:1080px){.az-stats__grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:620px){.az-stats__grid{grid-template-columns:1fr}}
+
+
+/* ---------- Carte ---------- */
+.az-stat{position:relative;display:flex;flex-direction:column;min-height:420px;
+  border-radius:22px;overflow:hidden;background:#060B1C;
+  border:1px solid rgba(255,255,255,.10);
+  box-shadow:0 26px 62px -30px rgba(0,0,0,.95),
+             inset 0 1px 0 rgba(255,255,255,.08);
+  transform:translate3d(0,0,0) rotate(0deg) scale(1);
+  transition:transform 1.05s cubic-bezier(.16,1,.3,1),
+             box-shadow .5s ease, border-color .4s ease;
+  will-change:transform}
+
+/* état "empilé" (deck) — --dx/--dy/--rot sont calculés par stats.js */
+.az-stats.az-ready .az-stat.is-stacked{
+  transform:translate3d(var(--dx,0),var(--dy,0),0)
+            rotate(var(--rot,0deg)) scale(.9);
+  z-index:var(--z,1);
+  box-shadow:0 32px 70px -22px rgba(0,0,0,1)}
+
+
+/* ---------- Photo ---------- */
+.az-stat__media{position:absolute;inset:0;z-index:0;overflow:hidden;
+  border-radius:inherit}
+.az-stat__media img{width:100%;height:100%;object-fit:cover;display:block;
+  transform:scale(1.06);
+  transition:transform 1.8s cubic-bezier(.2,.8,.2,1),filter .7s ease;
+  filter:saturate(.95) brightness(.82) contrast(1.06)}
+.az-stat__media::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(180deg,
+    rgba(5,10,24,.08) 0%,
+    rgba(5,10,24,.30) 40%,
+    rgba(5,10,24,.78) 74%,
+    rgba(5,10,24,.96) 100%)}
+
+
+/* ---------- Anneau conique (en pause tant qu'il est invisible) ---------- */
+.az-ring{position:absolute;inset:0;z-index:1;border-radius:inherit;padding:1.4px;
+  pointer-events:none;opacity:0;transition:opacity .45s ease;
+  background:conic-gradient(from var(--ang,0deg),
+    transparent 0 70%,
+    rgba(255,199,44,.80) 83%,
+    rgba(255,236,178,1) 88%,
+    transparent 94% 100%);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+          mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor;
+          mask-composite:exclude;
+  animation:azTurn 4.5s linear infinite;
+  animation-play-state:paused}
+@keyframes azTurn{to{--ang:360deg}}
+
+
+/* ---------- Reflet qui glisse ---------- */
+.az-shine{position:absolute;top:-20%;left:-75%;width:50%;height:140%;z-index:2;
+  pointer-events:none;transform:skewX(-18deg);
+  background:linear-gradient(100deg,transparent,rgba(255,255,255,.18),transparent);
+  transition:left .95s cubic-bezier(.2,.8,.2,1)}
+
+
+/* ---------- Spotlight ---------- */
+.az-spot{position:absolute;inset:0;z-index:2;pointer-events:none;opacity:0;
+  transition:opacity .4s ease;
+  background:radial-gradient(240px circle at var(--mx,50%) var(--my,0%),
+    rgba(255,199,44,.20),rgba(255,199,44,.06) 42%,transparent 70%)}
+
+
+/* ---------- Corps ---------- */
+.az-stat__body{position:relative;z-index:3;display:flex;flex-direction:column;flex:1}
+.az-stat__top{padding:20px 20px 0}
+
+.az-stat__icon{display:grid;place-items:center;width:48px;height:48px;flex:none;
+  border-radius:14px;color:var(--gold);
+  background:rgba(255,199,44,.12);
+  border:1px solid rgba(255,199,44,.36);
+  -webkit-backdrop-filter:blur(10px) saturate(140%);
+          backdrop-filter:blur(10px) saturate(140%);
+  box-shadow:0 10px 26px -12px rgba(255,199,44,.6),
+             inset 0 1px 0 rgba(255,255,255,.22);
+  transition:transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .45s ease}
+.az-stat__icon svg{width:24px;height:24px;display:block}
+
+.az-stat__bottom{margin-top:auto}
+
+.az-stat__num{display:flex;align-items:baseline;gap:2px;padding:0 20px 10px;
+  font:800 clamp(40px,4.4vw,56px)/1 "Sora",sans-serif;letter-spacing:-.02em;
+  background:linear-gradient(115deg,
+    var(--gold-soft) 0%,var(--gold) 46%,var(--gold-600) 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 10px 24px rgba(0,0,0,.6))}
+.az-stat__num i{font-style:normal;font:700 .55em/1 "Sora",sans-serif;
+  color:var(--gold);-webkit-text-fill-color:var(--gold)}
+
+
+/* ---------- Panneau de verre ---------- */
+.az-stat__panel{position:relative;padding:20px 20px 22px;
+  background:linear-gradient(180deg,
+    rgba(12,22,52,.40) 0%,
+    rgba(5,10,24,.78) 100%);
+  -webkit-backdrop-filter:blur(18px) saturate(160%);
+          backdrop-filter:blur(18px) saturate(160%);
+  border-top:1px solid rgba(255,255,255,.14);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.12)}
+.az-stat__title{font:700 17px/1.3 "Sora",sans-serif;color:#fff;margin:0 0 8px}
+.az-stat__text{font:400 14px/1.65 "Inter",sans-serif;
+  color:rgba(214,222,240,.88);margin:0}
+.az-stat__line{display:block;margin-top:16px;width:36px;height:3px;border-radius:3px;
+  background:linear-gradient(90deg,var(--gold),var(--gold-600));
+  box-shadow:0 0 16px rgba(255,199,44,.5);
+  transition:width .45s cubic-bezier(.2,.8,.2,1)}
+
+
+/* ---------- Survol (uniquement cartes distribuées + pointeur fin) ---------- */
+@media(hover:hover) and (pointer:fine){
+  .az-stat:not(.is-stacked):hover{
+    transform:translate3d(0,-10px,0) rotate(0deg) scale(1.02);
+    border-color:rgba(255,199,44,.36);
+    box-shadow:0 38px 80px -30px rgba(0,0,0,1),
+               0 0 0 1px rgba(255,199,44,.14),
+               0 0 46px -10px rgba(255,199,44,.30)}
+  .az-stat:not(.is-stacked):hover .az-stat__media img{
+    transform:scale(1.14);
+    filter:saturate(1.05) brightness(.95) contrast(1.08)}
+  .az-stat:not(.is-stacked):hover .az-ring{
+    opacity:1;animation-play-state:running}
+  .az-stat:not(.is-stacked):hover .az-spot{opacity:1}
+  .az-stat:not(.is-stacked):hover .az-shine{left:135%}
+  .az-stat:not(.is-stacked):hover .az-stat__line{width:64px}
+  .az-stat:not(.is-stacked):hover .az-stat__icon{
+    transform:translateY(-3px) rotate(-5deg) scale(1.05);
+    box-shadow:0 14px 32px -10px rgba(255,199,44,.75),
+               inset 0 1px 0 rgba(255,255,255,.30)}
+  .az-stat:not(.is-stacked):hover .az-stat__panel{
+    background:linear-gradient(180deg,
+      rgba(18,30,66,.46) 0%,
+      rgba(5,10,24,.72) 100%)}
+}
+
+
+/* ---------- Mouvement réduit ---------- */
+@media(prefers-reduced-motion:reduce){
+  .az-stats.az-ready .az-stats__head{opacity:1;transform:none;transition:none}
+  .az-stat,.az-stat__media img{transition:none}
+  .az-stat:hover{transform:none}
+  .az-ring,.az-shine,.az-spot{display:none;animation:none}
+  .az-stat__panel{backdrop-filter:none;-webkit-backdrop-filter:none}
+}

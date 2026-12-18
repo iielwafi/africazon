@@ -75,3 +75,34 @@
     init();
   }
 })();
+
+
+/* ===== Compteur animé des statistiques ===== */
+(function () {
+  "use strict";
+  var nums = document.querySelectorAll(".az-stat__count[data-to]");
+  if (!nums.length) return;
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  function run(el) {
+    var to = parseInt(el.getAttribute("data-to"), 10) || 0;
+    if (reduced) { el.textContent = to; return; }
+    var t0 = null, dur = 1400;
+    function step(t) {
+      if (!t0) t0 = t;
+      var p = Math.min(1, (t - t0) / dur);
+      var e = 1 - Math.pow(1 - p, 3); /* easeOutCubic */
+      el.textContent = Math.round(to * e);
+      if (p < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+
+  if (!("IntersectionObserver" in window)) { nums.forEach(run); return; }
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (en) {
+      if (en.isIntersecting) { run(en.target); io.unobserve(en.target); }
+    });
+  }, { threshold: 0.4 });
+  nums.forEach(function (n) { io.observe(n); });
+})();
