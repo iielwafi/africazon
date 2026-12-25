@@ -1,0 +1,14 @@
+.page-hero{
+min-height:clamp(260px,32vh,380px)!important;
+padding-top:clamp(64px,8vh,100px)!important;
+padding-bottom:clamp(44px,6vh,70px)!important;
+background-color:#060C1B!important;
+background-image:radial-gradient(820px 380px at 80% 25%,rgba(30,64,160,.30),transparent 72%),radial-gradient(520px 260px at 10% 90%,rgba(255,202,67,.09),transparent 70%),linear-gradient(rgba(130,160,230,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(130,160,230,.07) 1px,transparent 1px)!important;
+background-size:auto,auto,56px 56px,56px 56px!important;
+background-position:0 0,0 0,-1px -1px,-1px -1px!important;
+}
+.page-hero::before{opacity:.25!important}
+.page-hero::after{opacity:.40!important}
+@media (max-width:760px){
+.page-hero{min-height:220px!important;padding-top:56px!important;padding-bottom:40px!important;background-size:auto,auto,44px 44px,44px 44px!important;}
+}

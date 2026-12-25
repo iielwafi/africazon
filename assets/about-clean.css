@@ -1,0 +1,4 @@
+/* AZC v2 — photo invisible mais garde sa hauteur ; le JS la retire et fige la hauteur */
+.about__media{position:relative}
+.about__media img,.about__media picture,.about__media figure,.about__media video{visibility:hidden!important}
+.about__media .azh img,.about__media .azh picture,.about__media .azh figure{visibility:visible!important}

@@ -1,0 +1,163 @@
+/* ==========================================================================
+   AFRICAZON · solutions.css (v5) — Carrousel 3D (coverflow / ring)
+   ========================================================================== */
+
+/* ---------- Section : fond identique à #why ---------- */
+.sol-v3{
+  position:relative; isolation:isolate; overflow:clip;
+  padding:84px 0 92px;
+  background:
+    radial-gradient(900px 620px at 10% -12%, rgba(255,199,44,.075), transparent 62%),
+    radial-gradient(1000px 720px at 88% 6%, rgba(22,38,92,.70), transparent 66%),
+    linear-gradient(180deg,#050A18 0%,#070D22 52%,#050A18 100%);
+}
+.sol-v3::before{
+  content:""; position:absolute; inset:0; z-index:0; pointer-events:none;
+  background-image:
+    linear-gradient(to right, rgba(255,255,255,.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255,255,255,.05) 1px, transparent 1px);
+  background-size:92px 92px;
+  -webkit-mask-image: radial-gradient(120% 85% at 50% 22%, #000 32%, transparent 82%);
+          mask-image: radial-gradient(120% 85% at 50% 22%, #000 32%, transparent 82%);
+}
+.sol-v3 > .container{ position:relative; z-index:1 }
+
+/* ---------- Carrousel ---------- */
+.solc{
+  position:relative; margin-top:36px;
+  opacity:0; transform:translateY(26px);
+  transition:opacity .9s ease, transform .9s cubic-bezier(.16,1,.3,1);
+}
+.solc.is-in{ opacity:1; transform:none }
+
+/* halo doré au sol */
+.solc::before{
+  content:""; position:absolute; left:50%; bottom:52px;
+  width:min(780px,74vw); height:190px; transform:translateX(-50%);
+  pointer-events:none; filter:blur(8px);
+  background:radial-gradient(closest-side, rgba(255,199,44,.15), transparent 72%);
+}
+
+.solc__stage{
+  position:relative;
+  height:clamp(360px,40vw,480px);
+  perspective:1600px; perspective-origin:50% 48%;
+  touch-action:pan-y; cursor:grab; outline:none;
+}
+.solc__stage:focus-visible{ outline:2px solid var(--gold); outline-offset:10px; border-radius:28px }
+.solc.is-dragging .solc__stage{ cursor:grabbing }
+
+/* ---------- Carte (pilotée en JS : --x --z --ry --s --o --b) ---------- */
+.solc__card{
+  position:absolute; left:50%; top:50%;
+  width:clamp(290px,40vw,500px); height:100%;
+  transform:translate(-50%,-50%)
+            translateX(var(--x,0px)) translateZ(var(--z,0px))
+            rotateY(var(--ry,0deg)) scale(var(--s,1));
+  border-radius:26px; overflow:hidden;
+  background:#0A1430;
+  box-shadow:0 34px 80px rgba(0,0,0,.62), 0 0 0 1px rgba(255,255,255,.07) inset;
+  filter:brightness(var(--b,1));
+  opacity:var(--o,1);
+  transition:transform .85s cubic-bezier(.16,1,.3,1),
+             opacity .5s ease, filter .6s ease, box-shadow .6s ease;
+  will-change:transform, opacity;
+}
+.solc.is-dragging .solc__card{ transition:none }
+.solc__card.is-active{
+  box-shadow:0 44px 100px rgba(0,0,0,.70), 0 0 0 1px rgba(255,199,44,.42) inset;
+}
+
+/* ---------- Photo ---------- */
+.solc__media{ position:absolute; inset:0; margin:0 }
+.solc__media img{
+  position:absolute; inset:0; width:100%; height:100%;
+  object-fit:cover; color:transparent;
+  transform:scale(1.04);
+  transition:transform 1.4s cubic-bezier(.16,1,.3,1);
+}
+.solc__card.is-active .solc__media img{ transform:scale(1.10) }
+.solc__media::after{
+  content:""; position:absolute; inset:0; pointer-events:none;
+  background:linear-gradient(180deg, rgba(5,10,24,.06) 28%, rgba(5,10,24,.86) 100%);
+}
+
+/* ---------- Panneau de verre ---------- */
+.solc__body{
+  position:absolute; left:14px; right:14px; bottom:14px; z-index:2;
+  padding:16px 18px; border-radius:18px;
+  background:linear-gradient(180deg, rgba(12,24,56,.55), rgba(5,10,24,.80));
+  border:1px solid rgba(255,255,255,.10);
+  -webkit-backdrop-filter:blur(16px) saturate(150%);
+          backdrop-filter:blur(16px) saturate(150%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.12);
+}
+.solc__t{ margin:0; font:700 clamp(17px,1.6vw,23px)/1.25 var(--font-display); color:var(--white) }
+.solc__d{ margin:7px 0 0; font:400 13.5px/1.55 var(--font-body); color:#C3CFEA; max-width:46ch }
+
+/* ---------- Contrôles ---------- */
+.solc__ui{ display:flex; align-items:center; justify-content:center; gap:18px; margin-top:22px }
+.solc__nav{
+  width:46px; height:46px; display:grid; place-items:center; cursor:pointer; color:#fff;
+  border-radius:50%; border:1px solid rgba(255,255,255,.14);
+  background:rgba(255,255,255,.06);
+  -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px);
+  transition:background .25s, border-color .25s, transform .25s;
+}
+.solc__nav:hover{ background:rgba(255,199,44,.16); border-color:rgba(255,199,44,.55); transform:translateY(-2px) }
+.solc__nav:focus-visible{ outline:2px solid var(--gold); outline-offset:3px }
+.solc__nav svg{ width:20px; height:20px }
+.solc__dots{ display:flex; gap:8px }
+.solc__dot{
+  width:8px; height:8px; padding:0; cursor:pointer; border:0; border-radius:50%;
+  background:rgba(255,255,255,.22);
+  transition:width .3s ease, background .3s ease;
+}
+.solc__dot.is-on{ width:26px; border-radius:99px; background:linear-gradient(90deg,var(--gold),var(--gold-soft)) }
+.solc__dot:focus-visible{ outline:2px solid var(--gold); outline-offset:3px }
+
+/* ---------- Responsive ---------- */
+@media (max-width:720px){
+  .sol-v3{ padding:64px 0 72px }
+  .solc__stage{ height:clamp(330px,86vw,430px) }
+  .solc__card{ width:min(78vw,340px) }
+  .solc__body{ left:10px; right:10px; bottom:10px; padding:13px 14px }
+}
+
+/* ---------- Mouvement réduit ---------- */
+@media (prefers-reduced-motion: reduce){
+  .solc, .solc__card, .solc__media img, .solc__nav, .solc__dot{
+    transition-duration:.01ms !important;
+    transition-delay:0s !important;
+  }
+}
+
+/* ==========================================================================
+   v5.1 — réglages coverflow (cartes plus compactes, empilement géré en JS)
+   ========================================================================== */
+.solc__card{ width:clamp(270px,34vw,440px); border-radius:24px }
+.solc__card.is-active .solc__body{ border-color:rgba(255,199,44,.26) }
+@media (max-width:720px){
+  .solc__card{ width:min(76vw,320px) }
+}
+
+/* v6.1 — polish coverflow */
+.solc__stage{ height:clamp(380px,42vw,520px) }
+.solc__nav{ width:50px; height:50px }
+.solc__dot{ width:9px; height:9px }
+.solc__dot.is-on{ width:28px }
+
+/* ==========================================================================
+   v7 — la puce active se remplit pendant le temps de lecture
+   ========================================================================== */
+.solc__dot{ position:relative; overflow:hidden; border-radius:99px }
+.solc__dot.is-on.is-prog::before{
+  content:""; position:absolute; inset:0; border-radius:inherit;
+  background:rgba(255,255,255,.55);
+  transform-origin:left center;
+  animation:solDotFill var(--rt,5000ms) linear forwards;
+}
+@keyframes solDotFill{ from{transform:scaleX(0)} to{transform:scaleX(1)} }
+@media (prefers-reduced-motion: reduce){
+  .solc__dot.is-on.is-prog::before{ animation:none; display:none }
+}

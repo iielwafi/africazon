@@ -1,0 +1,139 @@
+/* ==========================================================================
+   AFRICAZON · hero-a.css — Hero « éditorial ancré à gauche »
+   ========================================================================== */
+
+.hero.hero--slider {
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+/* ---------- eyebrow : ligne dorée + texte (plus de pastille) ---------- */
+.hero--a .hz-eyebrow{
+  display:inline-flex !important; align-items:center; gap:12px;
+  margin:0 0 20px !important;
+  padding:0 !important;
+  background:none !important; border:0 !important; border-radius:0 !important;
+  box-shadow:none !important;
+  -webkit-backdrop-filter:none !important; backdrop-filter:none !important;
+  font:600 12px/1 var(--font-display) !important;
+  letter-spacing:.16em !important; text-transform:uppercase !important;
+  color:var(--gold) !important;
+}
+.hero--a .hz-eyebrow::before{
+  content:"" !important; position:static !important; inset:auto !important;
+  display:block; width:28px; height:2px; border-radius:2px; flex:0 0 auto;
+  background:linear-gradient(90deg,var(--gold),rgba(255,199,44,.20)) !important;
+}
+
+/* ---------- titre ---------- */
+.hero--a .hz-h1{
+  margin:0 0 20px !important;
+  font-size:clamp(36px,4.8vw,68px) !important;
+  line-height:.98 !important;
+  letter-spacing:-.02em !important;
+  max-width:16ch;
+  text-wrap:balance;
+}
+.hero--a .hz-h1b{
+  background:linear-gradient(100deg,#FFE5A3 0%,var(--gold) 52%,var(--gold-600) 100%) !important;
+  -webkit-background-clip:text !important; background-clip:text !important;
+  -webkit-text-fill-color:transparent !important; color:transparent !important;
+}
+
+/* ---------- slogan ---------- */
+.hero--a .hz-slogan{
+  margin:0 0 26px !important;
+  max-width:44ch;
+  font-size:clamp(15px,1.15vw,18px) !important;
+  line-height:1.6 !important;
+  color:#C7D2EC !important;
+}
+
+/* ---------- boutons ---------- */
+.hero--a .hz-actions{
+  display:flex; flex-wrap:wrap; gap:14px !important;
+  margin-top:0 !important;
+}
+.hero--a .hz-actions > *{ justify-content:center }
+
+/* ---------- barre de progression (bas gauche) ---------- */
+.hero--a .hz-bar{
+  position:absolute; z-index:3; pointer-events:none;
+  left:var(--hz-left,24px);
+  bottom:clamp(26px,5vh,52px);
+  display:flex; align-items:center; gap:12px;
+  font:700 12px/1 var(--font-display);
+  letter-spacing:.14em; color:rgba(199,210,236,.72);
+}
+.hero--a .hz-bar__now{ color:var(--gold) }
+.hero--a .hz-bar__sep{ width:14px; height:1px; background:rgba(255,255,255,.25) }
+.hero--a .hz-bar__track{
+  position:relative; width:92px; height:2px; border-radius:2px;
+  background:rgba(255,255,255,.16); overflow:hidden;
+}
+.hero--a .hz-bar__fill{
+  position:absolute; inset:0; transform-origin:left center; transform:scaleX(0);
+  background:linear-gradient(90deg,var(--gold),var(--gold-soft));
+}
+.hero--a .hz-bar.is-run .hz-bar__fill{
+  animation:hzFill var(--hz-t,5500ms) linear forwards;
+}
+@keyframes hzFill{ to{ transform:scaleX(1) } }
+
+/* ---------- responsive ---------- */
+@media (max-width:720px){
+  .hero--a .hz-h1{ margin-bottom:16px !important }
+  .hero--a .hz-slogan{ margin-bottom:22px !important }
+  .hero--a .hz-bar{ bottom:18px; gap:9px; font-size:11px }
+  .hero--a .hz-bar__track{ width:64px }
+}
+
+/* ---------- mouvement réduit ---------- */
+@media (prefers-reduced-motion: reduce){
+  .hero--a .hz-bar.is-run .hz-bar__fill{ animation:none; transform:scaleX(1) }
+}
+
+/* ==========================================================================
+   v2 — retours : dégager la barre, éclaircir le doré, alléger les puces
+   ========================================================================== */
+
+/* 1) de l'air entre les boutons et la barre de progression */
+.hero--a .hz-actions{ margin-bottom:58px !important }
+.hero--a .hz-bar{ bottom:clamp(18px,3.2vh,30px) }
+
+/* 2) doré plus lumineux, fin de mot lisible */
+.hero--a .hz-h1b{
+  background:linear-gradient(100deg,#FFF4D4 0%,var(--gold) 48%,#FFD75A 100%) !important;
+  -webkit-background-clip:text !important; background-clip:text !important;
+  -webkit-text-fill-color:transparent !important; color:transparent !important;
+}
+
+/* 3) barre plus lisible / puces de droite moins redondantes */
+.hero--a .hz-bar__tot{ color:rgba(199,210,236,.55) }
+.hero--a .hz-bar__sep{ width:10px; background:rgba(255,255,255,.22) }
+.hero--a .hz-bar__track{ width:110px }
+
+@media (min-width:900px){
+  /* les puces de droite faisaient doublon avec « 02 — 04 » */
+  .hero--a [class*="dot"]{ opacity:0 !important; pointer-events:none !important }
+}
+
+@media (max-width:720px){
+  .hero--a .hz-actions{ margin-bottom:40px !important }
+}
+
+/* ==========================================================================
+   v3 — moins de vide à gauche : le bloc éditorial s'ancre près du bord,
+   comme le logo du header ; le texte reste borné pour laisser la photo vivre.
+   ========================================================================== */
+@media (min-width:1024px){
+  .hero--a .container{
+    max-width:none !important;
+    margin-left:0 !important;
+    margin-right:0 !important;
+    padding-left:clamp(24px,6vw,130px) !important;
+    padding-right:clamp(24px,5vw,80px) !important;
+  }
+  .hero--a .hz-h1{ max-width:15ch }
+  .hero--a .hz-slogan{ max-width:42ch }
+}

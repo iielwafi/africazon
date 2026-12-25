@@ -9,71 +9,110 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Sora:wght@400;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=9">
-<link rel="stylesheet" href="assets/style.css?v=9">
+<link rel="stylesheet" href="assets/style.css?v=14">
 <link rel="stylesheet" href="assets/pages.css?v=2">
-<script src="assets/i18n.js" defer></script>
-<script src="assets/i18n-pages.js" defer></script>
-<script src="assets/site.js" defer></script>
+  <link rel="stylesheet" href="assets/header-glass.css?v=1">
+  <link rel="stylesheet" href="assets/solutions-background.css?v=1">
+  <link rel="stylesheet" href="assets/contact.css?v=4">
+  <script defer src="assets/contact.js?v=2"></script>
 </head>
 <body>
 
 <div id="site-header"></div>
 
-<main>
-  <section class="page-hero">
-    <div class="container">
-      <p class="crumb"><a href="index.html" data-t="nav.home">Home</a><span>/</span><b data-t="nav.contact">Contact</b></p>
+<main class="connect">
+  <section class="container connect-intro">
+    <div class="intro-copy">
+      <span class="office-time"><span data-t="contact.city">Tangier, Morocco</span><time id="local-clock"></time></span>
       <h1 data-t="contact.pageTitle">Contact Us</h1>
       <p data-t="contact.pageLead">Request a Quote, Explore Our Services</p>
+      <div class="contact-actions">
+        <a class="btn btn--gold" href="#contact-quote" data-t="cta.quote">Request a Quote</a>
+        <a class="btn btn--ghost" href="services.html"><span data-t="nav.services">Services</span> ↗</a>
+      </div>
+    </div>
+    <div class="contact-art" aria-hidden="true">
+      <div class="contact-symbol">
+        <svg viewBox="-6 -6 112 116" focusable="false">
+          <defs>
+            <linearGradient id="gold0" x2=".4" y2="1"><stop stop-color="#fff3ac"/><stop offset=".45" stop-color="#ffcf32"/><stop offset="1" stop-color="#f69a06"/></linearGradient>
+            <path id="symbol0" fill-rule="evenodd" d="M18 22H82Q91 22 91 31V69Q91 78 82 78H18Q9 78 9 69V31Q9 22 18 22Z"/>
+          </defs>
+          <use href="#symbol0" x="-3" y="5" fill="#92510a" stroke="#92510a" stroke-width="2"/>
+          <use href="#symbol0" x="-1.5" y="2.5" fill="#ce7706" stroke="#ce7706" stroke-width="2"/>
+          <use href="#symbol0" fill="url(#gold0)" stroke="#ffdf75" stroke-width="1.2"/>
+          <path d="M12 73L37 48M88 73L63 48" stroke="#b87505" stroke-width="2" fill="none"/>
+          <path d="M10 29Q10 23 17 23H83Q90 23 90 29L54 57Q50 60 46 57Z" fill="#97540c"/>
+          <path d="M10 27Q10 22 17 22H83Q90 22 90 27L54 53Q50 56 46 53Z" fill="url(#gold0)" stroke="#ffed98"/>
+          <g class="mail-alert"><circle cx="86" cy="22" r="14" fill="#113365" stroke="#ffdf70" stroke-width="2"/><path d="M80 22l4 4 8-9" stroke="#ffda51" stroke-width="3" stroke-linecap="round" fill="none"/></g>
+        </svg>
+      </div>
+      <div class="contact-symbol">
+        <svg viewBox="-6 -6 112 116" focusable="false">
+          <defs>
+            <linearGradient id="gold1" x2=".4" y2="1"><stop stop-color="#fff3ac"/><stop offset=".45" stop-color="#ffcf32"/><stop offset="1" stop-color="#f69a06"/></linearGradient>
+            <path id="symbol1" fill-rule="evenodd" d="M15 14Q22 7 31 11L42 31Q44 36 39 41L33 46Q39 60 55 67L62 60Q66 56 71 59L89 69Q94 72 90 81Q84 94 68 90C42 84 16 58 10 31Q8 20 15 14Z"/>
+          </defs>
+          <use href="#symbol1" x="-3" y="5" fill="#92510a" stroke="#92510a" stroke-width="2"/>
+          <use href="#symbol1" x="-1.5" y="2.5" fill="#ce7706" stroke="#ce7706" stroke-width="2"/>
+          <use href="#symbol1" fill="url(#gold1)" stroke="#ffdf75" stroke-width="1.2"/>
+          <path class="wave" d="M57 15Q81 18 85 42" stroke="#ffe77c" stroke-width="5" stroke-linecap="round" fill="none"/>
+          <path class="wave inner" d="M57 28Q69 30 72 42" stroke="#ffda60" stroke-width="5" stroke-linecap="round" fill="none"/>
+        </svg>
+      </div>
+      <div class="contact-symbol">
+        <svg viewBox="-6 -6 112 116" focusable="false">
+          <defs>
+            <linearGradient id="gold2" x2=".4" y2="1"><stop stop-color="#fff3ac"/><stop offset=".45" stop-color="#ffcf32"/><stop offset="1" stop-color="#f69a06"/></linearGradient>
+            <path id="symbol2" fill-rule="evenodd" d="M50 94C44 87 17 58 17 39A33 33 0 1 1 83 39C83 58 56 87 50 94ZM50 25A14 14 0 1 0 50 53A14 14 0 1 0 50 25Z"/>
+          </defs>
+          <use href="#symbol2" x="-3" y="5" fill="#92510a" stroke="#92510a" stroke-width="2"/>
+          <use href="#symbol2" x="-1.5" y="2.5" fill="#ce7706" stroke="#ce7706" stroke-width="2"/>
+          <use href="#symbol2" fill="url(#gold2)" stroke="#ffdf75" stroke-width="1.2"/>
+          <ellipse class="pin-wave" cx="50" cy="97" rx="34" ry="6" fill="none" stroke="#ffcd40" stroke-width="1.6"/>
+        </svg>
+      </div>
+      <div class="contact-orbit"><i></i><i></i></div>
+      <div class="light-base"></div>
     </div>
   </section>
-
-  <section class="section">
-    <div class="container contact-grid">
-      <div class="contact-info stagger">
+  <div class="container contact-grid">
+    <section class="office">
+      <div class="contact-info">
         <div class="info-card">
           <span class="ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1116 0z"/><circle cx="12" cy="10" r="3"/></svg></span>
-          <div><b data-t="contact.addrT">Address</b><span data-t="contact.addr">Immeuble Warda N3, Ave Abi Lhassan Chadili, Tangier, Morocco</span></div>
+          <div><b data-t="contact.addrT">Address</b><a target="_blank" rel="noopener" href="https://www.google.com/maps?q=Immeuble%20Warda%20N3%2C%20Avenue%20Abi%20Lhassan%20Chadili%2C%20Tanger%2C%20Maroc" data-t="contact.addr">Immeuble Warda N3, Ave Abi Lhassan Chadili, Tangier, Morocco</a></div>
         </div>
         <div class="info-card">
           <span class="ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3.1 19.5 19.5 0 01-6-6A19.8 19.8 0 012.1 4.2 2 2 0 014.1 2h3a2 2 0 012 1.7c.1 1 .4 2 .7 2.9a2 2 0 01-.5 2.1L8 10a16 16 0 006 6l1.3-1.3a2 2 0 012.1-.5c.9.3 2 .6 2.9.7a2 2 0 011.7 2z"/></svg></span>
-          <div><b data-t="contact.phoneT">Phone / WhatsApp</b><a href="https://wa.me/212 662-610414">+212 662-610414</a></div>
+          <div><b data-t="contact.phoneT">Phone / WhatsApp</b><a href="tel:+212662610414">+212 662 610 414</a> · <a href="https://wa.me/212662610414" target="_blank" rel="noopener">WhatsApp ↗</a></div>
         </div>
         <div class="info-card">
           <span class="ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 7l-10 6L2 7"/></svg></span>
-          <div><b data-t="contact.emailT">E-mail</b><a href="mailto:ielwafi281@gmail.com">ielwafi281@gmail.com</a></div>
+          <div><b data-t="contact.emailT">E-mail</b><a href="mailto:contact@africazonlogistics.com">contact@africazonlogistics.com</a></div>
         </div>
         <div class="info-card">
           <span class="ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></span>
           <div><b data-t="contact.hoursT">Opening hours</b><span data-t="contact.hours">Monday – Friday: 9:00 – 18:30 · Saturday: 9:00 – 13:00</span></div>
         </div>
       </div>
-
-      <div class="quote-slot" id="contact-quote" data-reveal></div>
-    </div>
-  </section>
-
-  <section class="section" style="padding-top:0">
-    <div class="container">
-      <div class="map" data-reveal>
-        <iframe src="https://www.google.com/maps?q=Immeuble%20Warda%20N3%2C%20Avenue%20Abi%20Lhassan%20Chadili%2C%20Tanger%2C%20Maroc&output=embed" title="AFRICAZON LOGISTICS — Tangier, Morocco" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe>
+      <div class="office-map"><iframe src="https://www.google.com/maps?q=Immeuble%20Warda%20N3%2C%20Avenue%20Abi%20Lhassan%20Chadili%2C%20Tanger%2C%20Maroc&output=embed" title="AFRICAZON LOGISTICS — Tangier, Morocco" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe>
+        <a href="https://www.google.com/maps?q=Immeuble%20Warda%20N3%2C%20Avenue%20Abi%20Lhassan%20Chadili%2C%20Tanger%2C%20Maroc" target="_blank" rel="noopener">Google Maps ↗</a>
       </div>
-    </div>
-  </section>
+    </section>
+    <section class="quote-slot" id="contact-quote"></section>
+  </div>
 </main>
-
 <div id="site-footer"></div>
 <script src="assets/i18n.js" defer></script>
 <script src="assets/i18n-pages.js" defer></script>
-<script src="assets/site.js" defer></script>
+<script src="assets/site.js?v=2" defer></script>
 <script src="assets/fx.js" defer></script>
 <script src="assets/pages.js?v=2" defer></script>
 <script src="assets/brand.js?v=2" defer></script>
-<script src="assets/loader.js?v=1" defer></script>
-<script src="assets/quote-mail.js?v=1" defer></script>
+<script src="assets/loader.js?v=11" defer></script>
+<script src="assets/quote-mail.js?v=2" defer></script>
   <script src="assets/es-site.js?v=1" defer></script>
-</body>
-  <script src="assets/es-site.js?v=1" defer></script>
+  <script defer src="assets/header-glass.js?v=2"></script>
 </body>
 </html>

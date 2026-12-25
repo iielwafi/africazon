@@ -1,0 +1,56 @@
+/* ABH1 hero title gold left */
+.page-hero .container{max-width:none!important;margin:0!important;padding-left:clamp(22px,3vw,54px)!important;padding-right:clamp(22px,3vw,54px)!important}
+.page-hero h1{color:#FFC72C!important;-webkit-text-fill-color:#FFC72C!important;background:none!important;text-shadow:0 0 24px rgba(255,199,44,.32)}
+/* ABH2 scene */
+.azh-on .about__media{position:relative!important}
+.azh-on .about__media .about__img--main{display:none!important}
+.azh-on .about__badge{z-index:7!important}
+.azh{position:absolute;inset:0;z-index:2;overflow:hidden;border-radius:24px;pointer-events:none;background:radial-gradient(70% 55% at 50% 82%,rgba(0,170,255,.16),rgba(0,0,0,0) 72%),radial-gradient(60% 46% at 50% 26%,rgba(255,199,44,.10),rgba(0,0,0,0) 74%),linear-gradient(180deg,#07101f,#04070f)}
+/* AH3 keyframes */
+@keyframes azhOn{0%{opacity:0;transform:translate(-50%,-50%) translateY(18px) scale(.88)}100%{opacity:1;transform:translate(-50%,-50%) translateY(0) scale(1)}}
+@keyframes azhBaseOn{0%{opacity:0;transform:translateX(-50%) scale(.5)}100%{opacity:1;transform:translateX(-50%) scale(1)}}
+@keyframes azhBeamOn{0%{opacity:0;transform:translateX(-50%) scaleY(.15)}100%{opacity:1;transform:translateX(-50%) scaleY(1)}}
+@keyframes azhFloat{0%,100%{translate:0 -3px}50%{translate:0 -9px}}
+/* AH3 keyframes */
+@keyframes azhOn{0%{opacity:0;transform:translate(-50%,-50%) translateY(18px) scale(.88)}100%{opacity:1;transform:translate(-50%,-50%) translateY(0) scale(1)}}
+@keyframes azhBaseOn{0%{opacity:0;transform:translateX(-50%) scale(.5)}100%{opacity:1;transform:translateX(-50%) scale(1)}}
+@keyframes azhBeamOn{0%{opacity:0;transform:translateX(-50%) scaleY(.15)}100%{opacity:1;transform:translateX(-50%) scaleY(1)}}
+@keyframes azhFloat{0%,100%{translate:0 -3px}50%{translate:0 -9px}}
+/* AH4 base */
+.azh__base{position:absolute;left:50%;bottom:10%;width:clamp(118px,16vw,168px);aspect-ratio:3.2/1;transform:translateX(-50%);animation:azhBaseOn 1s cubic-bezier(.22,1,.36,1) .25s both}
+.azh__plate{position:absolute;inset:0;border-radius:50%;background:radial-gradient(58% 92% at 50% 26%,#cfefff,rgba(90,165,205,.92) 40%,rgba(18,44,70,.97) 74%,rgba(6,12,22,.99));box-shadow:0 16px 28px -14px #000,inset 0 0 18px rgba(0,205,255,.55)}
+.azh__plate::after{content:"";position:absolute;left:50%;top:40%;width:52%;height:46%;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(60% 70% at 50% 50%,#03101c,rgba(4,10,20,.9) 62%,rgba(0,0,0,0));box-shadow:inset 0 0 16px rgba(0,215,255,.6)}
+.azh__ring{position:absolute;left:50%;bottom:12.5%;width:clamp(138px,19vw,196px);aspect-ratio:3.6/1;transform:translateX(-50%);border-radius:50%;border:1.5px solid rgba(90,230,255,.55);box-shadow:0 0 14px rgba(0,215,255,.5);animation:azhBaseOn 1.1s cubic-bezier(.22,1,.36,1) .35s both}
+/* AH5 beam glow logo */
+.azh__beam{position:absolute;left:50%;bottom:14%;width:clamp(150px,21vw,225px);height:50%;transform:translateX(-50%);transform-origin:50% 100%;clip-path:polygon(40% 100%,60% 100%,98% 0,2% 0);background:linear-gradient(0deg,rgba(0,215,255,.42),rgba(0,195,255,.14) 46%,rgba(0,195,255,0) 88%);filter:blur(10px);mix-blend-mode:screen;animation:azhBeamOn 1.1s ease-out .3s both}
+.azh__glow{position:absolute;left:50%;top:40%;width:118%;aspect-ratio:1.15/1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(closest-side,rgba(70,205,255,.28),rgba(255,199,44,.12) 46%,rgba(0,0,0,0) 74%);filter:blur(18px);animation:azhGlowIn .9s ease-out .45s both,azhBreathe 7s ease-in-out 1.5s infinite}
+.azh__logo{position:absolute;left:50%;top:40%;width:min(74%,360px);transform:translate(-50%,-50%);animation:azhOn 1.3s cubic-bezier(.22,1,.36,1) .45s both}
+.azh__logo img{display:block;width:100%;height:auto;filter:brightness(1.62) saturate(1.2) drop-shadow(0 0 9px rgba(210,245,255,.5)) drop-shadow(0 0 28px rgba(0,195,255,.42));animation:azhFloat 6.5s ease-in-out 1.9s infinite}
+/* AH6 scan sheen */
+.azh__scan{position:absolute;left:50%;top:40%;width:min(80%,400px);aspect-ratio:1/1;transform:translate(-50%,-50%);mix-blend-mode:screen;opacity:.26;background-image:repeating-linear-gradient(180deg,rgba(150,240,255,.22) 0 1px,rgba(0,0,0,0) 1px 4px);background-size:100% 32px;animation:azhScan 2.6s linear infinite;-webkit-mask-image:radial-gradient(64% 64% at 50% 50%,#000 30%,rgba(0,0,0,0) 78%);mask-image:radial-gradient(64% 64% at 50% 50%,#000 30%,rgba(0,0,0,0) 78%)}
+.azh__sheen{position:absolute;left:50%;top:40%;width:min(74%,360px);height:62%;transform:translate(-50%,-50%);overflow:hidden;mix-blend-mode:screen;pointer-events:none;opacity:.55}
+.azh__sheen::before{content:"";position:absolute;left:0;right:0;top:-30%;height:36%;background:linear-gradient(180deg,rgba(0,215,255,0),rgba(150,240,255,.45),rgba(0,215,255,0));animation:azhSweep 5.4s cubic-bezier(.45,0,.55,1) 1.6s infinite}
+/* AH7 reduced */
+@media (prefers-reduced-motion:reduce){.azh__base,.azh__ring,.azh__beam,.azh__glow,.azh__logo{animation:none!important;opacity:1!important}.azh__logo img{animation:none!important}.azh__scan,.azh__sheen{display:none!important}}
+/* AH8 — rotation 3D du logo */
+@keyframes azhTurn{0%,100%{transform:perspective(900px) rotateY(-26deg) rotateX(2deg) translateY(0)}50%{transform:perspective(900px) rotateY(26deg) rotateX(-2deg) translateY(-8px)}}
+.azh__logo img{animation:azhTurn 6.4s ease-in-out 1.9s infinite!important}
+/* AH9 — full spin 360 */
+@keyframes azhTurn{0%{transform:perspective(900px) rotateY(0)}100%{transform:perspective(900px) rotateY(360deg)}}
+.azh__logo img{animation:azhTurn 9s linear 1.9s infinite!important}
+/* IGN — rotation lente oscillante (remplace le 360) */
+@keyframes azhTurn{0%,100%{transform:perspective(900px) rotateY(-18deg) rotateX(1.5deg) translateY(0)}50%{transform:perspective(900px) rotateY(18deg) rotateX(-1.5deg) translateY(-6px)}}
+/* IGN1 — scène éteinte au départ */
+.azh__base,.azh__ring,.azh__beam,.azh__glow,.azh__logo{animation:none!important;opacity:0}
+.azh__scan,.azh__sheen{opacity:0;transition:opacity .7s ease}
+.azh__logo img{animation:none!important}
+/* IGN2 — allumage */
+.azh.azh-lit .azh__base{animation:azhBaseOn 1s cubic-bezier(.22,1,.36,1) both!important;opacity:1}
+.azh.azh-lit .azh__ring{animation:azhBaseOn 1.1s cubic-bezier(.22,1,.36,1) .1s both!important;opacity:1}
+.azh.azh-lit .azh__beam{animation:azhBeamOn 1.1s ease-out .15s both!important;opacity:1}
+.azh.azh-lit .azh__glow{animation:azhGlowIn .9s ease-out .25s both,azhBreathe 7s ease-in-out 1.3s infinite!important;opacity:1}
+.azh.azh-lit .azh__logo{animation:azhOn 1.3s cubic-bezier(.22,1,.36,1) .25s both!important;opacity:1}
+/* IGN3 — scanlines et rotation lente */
+.azh.azh-lit .azh__scan{opacity:.26}
+.azh.azh-lit .azh__sheen{opacity:.55}
+.azh.azh-lit .azh__logo img{animation:azhTurn 11s ease-in-out 2s infinite!important}

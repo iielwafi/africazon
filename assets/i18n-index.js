@@ -76,7 +76,7 @@ Object.assign(window.AZ_I18N, {
                "Depozitare, gestionarea fluxurilor, pregătirea comenzilor și distribuție națională."],
 
   "ix.ctaTitle": ["A flow to organise?", "Un flux à organiser ?", "Un flux de organizat?"],
-  "ix.ctaLead":  ["Tell us the origin, destination and timing — we come back with a clear, all-inclusive answer.",
-                  "Dites-nous l'origine, la destination et le délai — nous revenons avec une réponse claire et tout compris.",
-                  "Spuneți-ne originea, destinația și termenul — revenim cu un răspuns clar, totul inclus."]
+  "ix.ctaLead": ["Tell us the origin, destination and timing.",
+                  "Indiquez le départ, la destination et le délai.",
+                  "Spuneți-ne originea, destinația și termenul."]
 });

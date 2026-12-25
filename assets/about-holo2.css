@@ -1,0 +1,14 @@
+/* AZH2 — hologramme plus grand + decale a gauche + filet vertical dore */
+.azh-wrap{position:absolute;inset:0;z-index:2;pointer-events:none;transform:translateX(-20px) scale(1.12);transform-origin:50% 50%}
+.azh-wrap .azh{position:absolute;inset:0}
+@media (max-width:900px){.azh-wrap{transform:none}}
+.azv-div{position:absolute;top:9%;bottom:9%;right:calc(var(--azv-r,22px) - 1px);width:2px;border-radius:2px;pointer-events:none;z-index:6;background:linear-gradient(180deg,rgba(255,199,44,0) 0%,#FFC72C 18%,#FFE5A3 50%,#FFC72C 82%,rgba(255,199,44,0) 100%);box-shadow:0 0 12px rgba(255,199,44,.5),0 0 26px rgba(255,199,44,.22);animation:azvIn .9s cubic-bezier(.6,.05,.3,1) both}
+@keyframes azvIn{from{transform:scaleY(.2);opacity:0}to{transform:scaleY(1);opacity:1}}
+@media (max-width:900px){.azv-div{display:none}}
+@media (prefers-reduced-motion:reduce){.azv-div{animation:none}}
+/* AZH3 — cadre + hologramme : decale a gauche + agrandi (ligne doree conservee) */
+.about__media{transform:translateX(-42px) scale(1.08)!important;transform-origin:right center!important}
+.azh-wrap{transform:none!important}
+@media (max-width:900px){.about__media{transform:none!important}}
+/* AZH3b — filet vertical supprime (demande client) */
+.azv-div{display:none!important}

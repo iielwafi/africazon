@@ -1,0 +1,73 @@
+main .page-hero {
+  padding:calc(var(--header-h) + clamp(28px,4vw,52px)) 0 clamp(32px,4vw,56px)!important;
+  min-height:0!important;
+}
+main .page-hero::before {background-image:url("img/hero-1.jpg")!important}
+main .page-hero .container {
+  width:min(92%,var(--container));margin-inline:auto!important;padding-inline:0!important;
+}
+main .section {padding-block:clamp(44px,5vw,76px)}
+main .container.about {
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:clamp(32px,5vw,72px);align-items:center;
+}
+main .about .about__media {
+  width:100%;max-width:560px;justify-self:center;aspect-ratio:1.2;
+  height:auto!important;min-height:0!important;transform:none!important;
+}
+.about__media.azh-on .about__img--main {display:none!important}
+.about__media .azh__logo {width:70%;top:44%}
+.about__media .azh__logo img {
+  filter:url("#holo-key") brightness(1.62) saturate(1.2) drop-shadow(0 0 12px #46c5ff80)!important;
+}
+main .about h2 {font-size:clamp(1.75rem,2.7vw,2.65rem);line-height:1.16;text-wrap:balance}
+main .about p {font-size:1rem;line-height:1.7}
+@media(max-width:900px){
+  main .container.about {grid-template-columns:1fr;gap:30px}
+  main .about .about__media {aspect-ratio:1.1}
+}
+@media(prefers-reduced-motion:reduce){
+  .about__media .azh .azh__logo {opacity:1!important;transform:translate(-50%,-50%);animation:none!important}
+  .about__media .azh .azh__logo img {animation:none!important}
+}
+
+/* About: translucent panels over the existing route pattern. */
+main .azp-tight:has(.purpose-cards) {
+  isolation:isolate;
+  background:radial-gradient(ellipse at 22% 50%,#15468866,transparent 50%),
+             radial-gradient(ellipse at 82% 65%,#ac792419,transparent 44%);
+}
+.purpose-cards {perspective:1200px;gap:clamp(18px,2.5vw,34px)}
+.purpose-cards .card {
+  --ox:0px;--oy:22px;
+  padding:clamp(24px,3vw,40px)!important;
+  background:linear-gradient(125deg,#b6dbff15,transparent 42%),
+             linear-gradient(155deg,#17325e80,#07132bbd)!important;
+  border:1px solid #bbdbff38!important;
+  box-shadow:inset 0 1px 0 #ffffff24,0 18px 38px -18px #0009!important;
+  backdrop-filter:blur(15px) saturate(145%);
+}
+.purpose-cards .azp-in {--oy:0px}
+.purpose-cards .card::before {display:none}
+.purpose-cards .azp-spot {
+  background:radial-gradient(260px circle at var(--mx,50%) var(--my,0%),#ffda741c,transparent 75%);
+}
+.purpose-cards .azp-num {top:18px;right:22px;font-size:clamp(48px,5vw,72px)}
+.purpose-cards .azp-head {margin-bottom:20px}
+.purpose-cards .card h3 {font-size:clamp(22px,2.1vw,30px);margin:0}
+.purpose-cards .card p {font-size:1rem;line-height:1.75;color:#d1def2}
+@media(max-width:760px){
+  .purpose-cards {grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:no-preference){
+  .purpose-cards .azp-card:hover {--ty:-4px;border-color:#ffcf676b!important}
+  @supports (animation-timeline:view()){
+    main .section:has(.about),main .avw {
+      animation:aboutArrival linear both;animation-timeline:view();animation-range:entry 0% entry 25%;
+    }
+  }
+}
+@keyframes aboutArrival {from{opacity:.55;translate:0 18px}to{opacity:1;translate:0 0}}
+@media(prefers-reduced-motion:reduce){
+  .purpose-cards .azp-card {transform:none!important;transition:none!important}
+}

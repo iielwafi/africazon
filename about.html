@@ -9,14 +9,44 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Sora:wght@400;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=9">
-<link rel="stylesheet" href="assets/style.css?v=9">
+<link rel="stylesheet" href="assets/style.css?v=14">
 <link rel="stylesheet" href="assets/pages.css?v=2">
+  <link rel="stylesheet" href="assets/about-line.css?v=2">
+  <link rel="stylesheet" href="assets/about-hero.css?v=6">
+  <link rel="stylesheet" href="assets/about-clean.css?v=2">
+  <link rel="stylesheet" href="assets/about-holo2.css?v=3">
+  <link rel="stylesheet" href="assets/about-gold.css?v=1">
+  <script defer src="assets/about-line.js?v=1"></script>
+  <script defer src="assets/about-hero.js?v=2"></script>
+  <script defer src="assets/about-hero-lit.js?v=1"></script>
+  <script src="assets/about-gold.js?v=1" defer></script>
+  <script src="assets/about-holo2.js?v=1" defer></script>
 <script src="assets/i18n.js" defer></script>
 <script src="assets/i18n-pages.js" defer></script>
-<script src="assets/site.js" defer></script>
+<script src="assets/site.js?v=2" defer></script>
+  <link rel="stylesheet" href="assets/cta-x.css?v=6">
+  <link rel="stylesheet" href="assets/header-glass.css?v=1">
+  <link rel="stylesheet" href="assets/about-premium.css?v=1">
+  <link rel="stylesheet" href="assets/about-lux.css?v=1">
+  <link rel="stylesheet" href="assets/about-badge.css?v=1">
+  <link rel="stylesheet" href="assets/about-herofix.css?v=1">
+  <link rel="stylesheet" href="assets/azv2.css?v=7">
+  <link rel="stylesheet" href="assets/about-layout.css?v=4">
+  <link rel="stylesheet" href="assets/solutions-background.css?v=1">
 </head>
 <body>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute">
+  <defs>
+    <!-- Fade neutral whites before the hologram glow, including on local files. -->
+    <filter id="holo-key" color-interpolation-filters="sRGB">
+      <feColorMatrix type="matrix" values="1 0 0 0 0
+                                          0 1 0 0 0
+                                          0 0 1 0 0
+                                         -3 -3 -3 0 8.6" />
+      <feComposite in2="SourceAlpha" operator="in"/>
+    </filter>
+  </defs>
+</svg>
 
 <div id="site-header"></div>
 
@@ -48,7 +78,7 @@
   </section>
 
   <section class="section" style="padding-top:0">
-    <div class="container grid-2 stagger">
+    <div class="container grid-2 purpose-cards">
       <article class="card">
         <h3 data-t="about.missionT">Our Mission</h3>
         <p data-t="about.mission">To deliver reliable, innovative and cost-effective logistics solutions that support our customers' growth and operational performance.</p>
@@ -76,29 +106,31 @@
     </div>
   </section>
 
-  <section class="section" style="padding-top:0">
-    <div class="container">
-      <div class="cta" data-reveal>
-        <span class="eyebrow" data-t="home.ctaEyebrow">Let's talk</span>
-        <h2 data-t="home.ctaTitle">Ready to move your goods?</h2>
-        <p data-t="home.ctaText">Tell us about your shipment and our team will get back to you with a tailored solution.</p>
-        <button class="btn btn--gold" data-quote data-t="cta.quote">Request a Quote</button>
-      </div>
+  <section class="ctag about-quote" aria-labelledby="about-quote-title">
+    <div class="ctag__card">
+      <span class="ctag__eye" data-t="home.ctaEyebrow">Let's talk</span>
+      <h2 id="about-quote-title" data-t="home.ctaTitle">Ready to move your goods?</h2>
+      <p data-t="home.ctaText">Tell us about your shipment and our team will get back to you with a tailored solution.</p>
+      <button type="button" class="ctag__btn" data-quote>
+        <span data-t="cta.quote">Request a Quote</span>
+        <svg class="cx-ar" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>
+      </button>
     </div>
   </section>
 </main>
 
 <div id="site-footer"></div>
-<script src="assets/i18n.js" defer></script>
-<script src="assets/i18n-pages.js" defer></script>
-<script src="assets/site.js" defer></script>
 <script src="assets/fx.js" defer></script>
 <script src="assets/pages.js?v=2" defer></script>
 <script src="assets/brand.js?v=2" defer></script>
-<script src="assets/loader.js?v=1" defer></script>
+<script src="assets/loader.js?v=11" defer></script>
 <script src="assets/quote-mail.js?v=1" defer></script>
   <script src="assets/es-site.js?v=1" defer></script>
-</body>
-  <script src="assets/es-site.js?v=1" defer></script>
+  <script defer src="assets/header-glass.js?v=2"></script>
+  <script src="assets/about-premium.js?v=2" defer></script>
+  <script src="assets/about-lux.js?v=1" defer></script>
+  <script src="assets/about-clean.js?v=2" defer></script>
+  <script src="assets/azv2-tx.js?v=2" defer></script>
+  <script src="assets/azv2.js?v=8" defer></script>
 </body>
 </html>

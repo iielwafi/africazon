@@ -1,0 +1,28 @@
+/* Shared full-viewport version of the Home solutions backdrop. */
+body main {position:relative;isolation:isolate;background:transparent!important}
+body main::before {
+  content:""; position:fixed; inset:0; z-index:-2; pointer-events:none;
+  background:
+    radial-gradient(900px 620px at 10% -12%, rgba(255,199,44,.075), transparent 62%),
+    radial-gradient(1000px 720px at 88% 6%, rgba(22,38,92,.70), transparent 66%),
+    linear-gradient(180deg,#050A18 0%,#070D22 52%,#050A18 100%);
+}
+body main::after{
+  content:""; position:fixed; inset:0; z-index:-1; pointer-events:none;
+  background-image:
+    linear-gradient(to right, rgba(255,255,255,.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255,255,255,.05) 1px, transparent 1px);
+  background-size:92px 92px;
+  -webkit-mask-image: radial-gradient(120% 85% at 50% 22%, #000 32%, transparent 82%);
+          mask-image: radial-gradient(120% 85% at 50% 22%, #000 32%, transparent 82%);
+}
+
+body main > .page-hero, body main > .section, body main > .atlas {
+  background:transparent!important;
+}
+body main > .page-hero::before,body main > .page-hero::after {display:none!important}
+body main::after {
+  animation:azGridLight 8s ease-in-out infinite alternate;
+}
+@keyframes azGridLight {from{opacity:.83} to{opacity:1}}
+@media(prefers-reduced-motion:reduce){body main::after{animation:none}}

@@ -34,7 +34,7 @@
 
     /* --- CTA --- */
     "ix.ctaTitle": "¿Listo para mover su carga?",
-    "ix.ctaLead":  "Comparta lo esencial: origen, destino, equipo y fecha de carga. Le responderemos con una cotización a medida.",
+    "ix.ctaLead": "Indícanos el origen, el destino y el plazo.",
     "ix.wa":       "WhatsApp"
   };
 

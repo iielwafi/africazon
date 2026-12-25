@@ -1,0 +1,92 @@
+/* AFRICAZON — section performance : FX upgrade. v1 */
+@property --stAng { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+@keyframes stSpin { to { --stAng: 360deg; } }
+@keyframes stDust {
+  0%   { transform: translate3d(0, 16px, 0) scale(.7); opacity: 0; }
+  16%  { opacity: .85; }
+  82%  { opacity: .85; }
+  100% { transform: translate3d(12px, -56px, 0) scale(1.05); opacity: 0; }
+}
+@keyframes stAura {
+  0%   { transform: translate(-50%,-50%) scale(.94); opacity: .45; }
+  100% { transform: translate(-50%,-50%) scale(1.10); opacity: .80; }
+}
+@keyframes stShine {
+  0%   { transform: translateX(-140%) rotate(18deg); }
+  60%  { transform: translateX(260%) rotate(18deg); }
+  100% { transform: translateX(260%) rotate(18deg); }
+}
+
+.st-fx-ready { position: relative; }
+.st-fx__aura {
+  position: absolute; width: min(680px, 70vw); aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  pointer-events: none; z-index: 0; filter: blur(28px);
+  background: radial-gradient(closest-side, rgba(255,199,44,.22), rgba(255,199,44,0) 70%);
+  animation: stAura 9s ease-in-out infinite alternate;
+}
+.st-fx__dust { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; }
+.st-fx__dust i {
+  position: absolute; width: 3px; height: 3px; border-radius: 50%;
+  background: radial-gradient(circle, #FFE5A3 0%, rgba(255,199,44,0) 72%);
+  box-shadow: 0 0 8px rgba(255,199,44,.55);
+  animation: stDust 11s linear infinite; will-change: transform, opacity;
+}
+@supports (translate: 1px) {
+  .st-deck {
+    translate: calc(var(--stx, 0) * 8px) calc(var(--sty, 0) * 5px);
+    transition: translate .4s cubic-bezier(.2,.7,.2,1);
+  }
+}
+
+.st-card { position: relative; }
+.st-glare {
+  position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: 6;
+  opacity: 0; transition: opacity .4s ease; mix-blend-mode: screen;
+  background: radial-gradient(420px 280px at calc(50% + var(--stx, 0) * 42%) calc(50% + var(--sty, 0) * 42%),
+              rgba(255,255,255,.22), rgba(255,255,255,0) 62%);
+}
+.st-card:hover .st-glare { opacity: 1; }
+.st-glow {
+  position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: 7;
+  padding: 1.5px;
+  background: conic-gradient(from var(--stAng),
+    rgba(255,199,44,0) 0deg, rgba(255,199,44,.95) 55deg,
+    rgba(255,229,163,.55) 110deg, rgba(255,199,44,0) 190deg,
+    rgba(255,199,44,0) 360deg);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  opacity: 0; transition: opacity .45s ease;
+  animation: stSpin 7s linear infinite;
+}
+
+.st-card.st-front .st-glow { opacity: 1; }
+.st-card.st-front {
+  box-shadow: 0 30px 70px -30px rgba(0,0,0,.85),
+              0 0 0 1px rgba(255,199,44,.22),
+              0 0 46px -12px rgba(255,199,44,.35);
+}
+.st-shine {
+  position: absolute; inset: 0; border-radius: inherit; overflow: hidden;
+  pointer-events: none; z-index: 5; opacity: 0; transition: opacity .5s ease;
+}
+.st-shine::before {
+  content: ""; position: absolute; top: -25%; bottom: -25%; left: 0; width: 42%;
+  background: linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,.28), rgba(255,255,255,0));
+  mix-blend-mode: screen;
+  animation: stShine 7s ease-in-out infinite;
+}
+.st-card.st-front .st-shine { opacity: 1; }
+
+@media (max-width: 720px) {
+  .st-fx__aura { display: none; }
+  .st-fx__dust i { animation-duration: 15s; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .st-deck { translate: none !important; transition: none !important; }
+  .st-fx__aura, .st-fx__dust i, .st-glow, .st-shine::before { animation: none !important; }
+  .st-shine { display: none; }
+  .st-glare { opacity: 0 !important; }
+}

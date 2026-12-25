@@ -15,7 +15,7 @@
   const t = (k) => (D[k] ? D[k][LANGS.indexOf(lang)] : k);
 
   const WA = "212662610414";
-  const MAIL = "ielwafi281@gmail.com";
+  const MAIL = "contact@africazonlogistics.com";
   const SVC_IDS = ["s1", "s2", "s3", "s4", "s5", "s6", "s7"];
   const NAV = [
     ["index.html", "nav.home", "Home"],
@@ -109,12 +109,15 @@
 <button class="to-top" data-aria="ui.top">↑</button>
 <div class="progress" aria-hidden="true"></div>
 
-<div class="modal" id="quote-modal" role="dialog" aria-modal="true" data-aria="q.title">
+<dialog class="modal" id="quote-modal" aria-labelledby="quote-heading">
   <div class="modal__box">
-    <button class="modal__close" data-close data-aria="ui.close">✕</button>
+    <div class="quote-head">
+      <h2 id="quote-heading" data-t="q.title">Request a Freight Quote</h2>
+      <button type="button" class="modal__close" data-close data-aria="ui.close">✕</button>
+    </div>
     <div class="quote-slot" id="modal-quote"></div>
   </div>
-</div>`;
+</dialog>`;
 
   /* ---------- 2. Formulaire de devis (utilisé dans le modal et sur Contact) ---------- */
   const QFORM = `
@@ -163,7 +166,7 @@
   </div>
   <p class="form-ok qstatus" hidden></p>
 </form>`;
-  $$(".quote-slot").forEach((el) => { el.innerHTML = QFORM; });
+  $$(".quote-slot").forEach((el) => { el.innerHTML = QFORM; if (el.id === "modal-quote") el.querySelector(".qform__title").remove(); });
 
   /* ---------- 3. Services (cartes avec images) ---------- */
   const SERVICES = [
@@ -313,23 +316,23 @@
   /* ---------- 13. Fenêtre de devis (modal) ---------- */
   const modal = $("#quote-modal");
   const openModal = () => {
-    if (!modal) return;
-    modal.classList.add("open");
+    if (!modal || modal.open) return;
+    setDrawer(false);
+    modal.showModal();
     document.body.classList.add("modal-open");
-    const f = modal.querySelector("select, input, textarea");
-    if (f) setTimeout(() => f.focus(), 80);
+    modal.querySelector("#modal-quote").scrollTop = 0;
   };
-  const closeModal = () => {
-    if (!modal) return;
-    modal.classList.remove("open");
-    document.body.classList.remove("modal-open");
-  };
+  modal?.addEventListener("close", () => document.body.classList.remove("modal-open"));
   document.addEventListener("click", (e) => {
-    if (e.target.closest("[data-quote]")) { e.preventDefault(); openModal(); }
-    else if (e.target.closest("[data-close]") || e.target === modal) closeModal();
+    if (e.target.closest("[data-quote]")) {
+      e.preventDefault();
+      openModal();
+    } else if (modal?.open && (e.target === modal || e.target.closest("[data-close]"))) {
+      modal.close();
+    }
   });
   addEventListener("keydown", (e) => {
-    if (e.key === "Escape") { closeModal(); setDrawer(false); }
+    if (e.key === "Escape" && !modal?.open) setDrawer(false);
   });
 
   /* ---------- 14. Formulaire de devis : copie, WhatsApp, e-mail ---------- */

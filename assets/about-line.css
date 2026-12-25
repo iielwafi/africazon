@@ -1,0 +1,6 @@
+/* AL1 — hero propre, crumb retiré, bordure native masquée */
+.page-hero{position:relative!important;border-bottom-color:transparent!important}
+.page-hero .crumb{display:none!important}
+.page-hero h1{margin-top:0!important}
+/* AL2 — filet doré : élément dédié (aucun mélange avec pages.css) */
+.az-hline{position:absolute;left:0;right:0;bottom:0;height:2px;z-index:3;pointer-events:none;transform:none!important;filter:none!important;background:linear-gradient(90deg,rgba(255,199,44,0) 0%,rgba(255,199,44,.62) 20%,#FFC72C 50%,rgba(255,199,44,.62) 80%,rgba(255,199,44,0) 100%);box-shadow:0 0 14px rgba(255,199,44,.42)}

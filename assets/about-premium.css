@@ -1,0 +1,81 @@
+/* AZP 1 — carte verre + or + profondeur 3D */
+.azp-card{position:relative!important;isolation:isolate;overflow:hidden!important;border-radius:22px!important;
+ padding:clamp(20px,2.2vw,32px)!important;
+ background:linear-gradient(155deg,rgba(20,40,88,.62),rgba(6,12,32,.88) 62%,rgba(9,18,44,.92))!important;
+ border:1px solid rgba(255,199,44,.16)!important;
+ -webkit-backdrop-filter:blur(18px) saturate(150%);backdrop-filter:blur(18px) saturate(150%);
+ box-shadow:0 24px 56px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.07)!important;
+ opacity:0;transform:translate3d(var(--ox,0px),var(--oy,0px),0) translateY(var(--ty,0px)) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));
+ transition:transform .45s cubic-bezier(.2,.8,.2,1),opacity .6s ease,box-shadow .5s,border-color .5s;will-change:transform}
+.azp-l{--ox:-52px}
+.azp-r{--ox:52px}
+.azp-v{--oy:36px}
+.azp-card.azp-in{--ox:0px;--oy:0px;opacity:1!important}
+.azp-card:hover{--ty:-6px;border-color:rgba(255,199,44,.46)!important;
+ box-shadow:0 30px 62px rgba(0,0,0,.55),0 0 0 1px rgba(255,199,44,.16),0 0 44px rgba(255,199,44,.2)!important}
+.azp-num{position:absolute!important;right:10px;top:-18px;z-index:0;font-family:Sora,Inter,sans-serif;font-weight:800;
+ font-size:clamp(70px,8vw,128px);line-height:.8;letter-spacing:-.05em;color:rgba(255,199,44,.075);pointer-events:none;user-select:none}
+.azp-head{position:relative;z-index:4;display:flex;align-items:center;gap:14px;margin:0 0 12px}
+.azp-ico{flex:0 0 auto;width:54px;height:54px;display:grid;place-items:center;border-radius:16px;border:1px solid rgba(255,199,44,.26);
+ background:radial-gradient(circle at 30% 25%,rgba(255,199,44,.18),rgba(6,12,32,.62));
+ box-shadow:0 10px 26px rgba(0,0,0,.34),inset 0 0 18px rgba(255,199,44,.06);
+ transition:transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .5s}
+.azp-ico svg{width:30px;height:30px;overflow:visible;fill:none;stroke:#FFC72C;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;
+ filter:drop-shadow(0 0 6px rgba(255,199,44,.45))}
+.azp-card:hover .azp-ico{transform:translateY(-3px) scale(1.06);box-shadow:0 0 24px rgba(255,199,44,.3),0 12px 28px rgba(0,0,0,.4)}
+.azp-card h2,.azp-card h3,.azp-card h4{position:relative;z-index:4;margin:0!important;font-family:Sora,Inter,sans-serif!important;
+ font-size:clamp(1.4rem,1.8vw,1.78rem)!important;line-height:1.18!important;letter-spacing:-.01em;color:#F5F8FF!important}
+.azp-card p{position:relative;z-index:4;color:#9AA7C7!important;font-size:1rem;line-height:1.7!important;margin:0!important;max-width:54ch}
+.azp-ring{position:absolute;inset:-1px;z-index:3;border-radius:23px;pointer-events:none;overflow:hidden;padding:1.5px;opacity:.4;transition:opacity .5s;
+ -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;
+ mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude}
+.azp-ring::before{content:"";position:absolute;left:50%;top:50%;width:170%;aspect-ratio:1;transform:translate(-50%,-50%);
+ background:conic-gradient(from 0deg,transparent 0 30deg,rgba(255,199,44,.92) 72deg,#FFF1CD 96deg,rgba(255,199,44,.92) 122deg,transparent 164deg 360deg);
+ animation:azpSpin 8s linear infinite}
+.azp-card:hover .azp-ring{opacity:1}
+@keyframes azpSpin{to{transform:translate(-50%,-50%) rotate(1turn)}}
+.azp-spot{position:absolute;inset:0;z-index:3;border-radius:22px;pointer-events:none;opacity:0;transition:opacity .45s;
+ background:radial-gradient(320px circle at var(--mx,50%) var(--my,0%),rgba(255,229,163,.2),rgba(255,199,44,.06) 45%,transparent 72%)}
+.azp-card:hover .azp-spot{opacity:1}
+.azp-card::before{content:"";position:absolute;left:26px;right:26px;top:0;height:2px;z-index:5;border-radius:2px;
+ background:linear-gradient(90deg,transparent,#FFC72C 30%,#FFE5A3 50%,#FFC72C 70%,transparent);transform:scaleX(.28);transform-origin:left center;
+ transition:transform 1s cubic-bezier(.2,.85,.25,1)}
+.azp-card.azp-in::before{transform:scaleX(1)}
+.azp-vcard::after{content:"";position:absolute;left:0;bottom:0;width:100%;height:2px;z-index:5;transform:scaleX(0);transform-origin:left center;
+ background:linear-gradient(90deg,#FFC72C,rgba(255,229,163,.8) 40%,rgba(255,199,44,0));transition:transform .7s cubic-bezier(.2,.85,.25,1)}
+.azp-vcard:hover::after{transform:scaleX(1)}
+.azp-tight{padding-top:clamp(34px,4vw,56px)!important;padding-bottom:clamp(34px,4vw,56px)!important}
+.azp-target{display:block;position:relative;width:34px;height:34px}
+.azp-target i{position:absolute;inset:0;border-radius:50%;border:1.5px solid rgba(255,199,44,.85);box-shadow:0 0 10px rgba(255,199,44,.28)}
+.azp-target i:nth-child(2){inset:7px;border-color:rgba(255,199,44,.55);animation:azpT1 2.6s ease-in-out infinite}
+.azp-target i:nth-child(3){inset:13px;border:0;background:#FFC72C;box-shadow:0 0 14px rgba(255,199,44,.85);animation:azpT2 2.6s ease-in-out infinite}
+.azp-target::before,.azp-target::after{content:"";position:absolute;left:50%;top:50%;width:46px;height:1.5px;margin:-.75px 0 0 -23px;
+ background:linear-gradient(90deg,transparent,rgba(255,199,44,.75),transparent);opacity:.75}
+.azp-target::after{transform:rotate(90deg)}
+@keyframes azpT1{0%,100%{transform:scale(.86);opacity:.9}50%{transform:scale(1.14);opacity:.3}}
+@keyframes azpT2{0%,100%{transform:scale(1)}50%{transform:scale(.72)}}
+.azp-globe{display:block;width:34px;height:34px;border-radius:50%;overflow:hidden;position:relative;
+ background-image:radial-gradient(rgba(255,199,44,.6) 1.1px,transparent 1.4px),radial-gradient(circle at 32% 26%,rgba(255,229,163,.25),rgba(6,12,32,.92) 72%);
+ background-size:7px 7px,100% 100%;box-shadow:inset -7px -6px 16px rgba(0,0,0,.65),inset 2px 2px 10px rgba(255,199,44,.18),0 0 16px rgba(255,199,44,.22);
+ animation:azpGlobe 6.5s linear infinite}
+@keyframes azpGlobe{to{background-position:7px 0,0 0}}
+.azp-globe::after{content:"";position:absolute;inset:0;border-radius:50%;border:1.5px solid rgba(255,199,44,.6)}
+.azp-gear{transform-origin:12px 12px;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.azp-card:hover .azp-gear{animation:azpGear 5s linear infinite}
+@keyframes azpGear{to{transform:rotate(360deg)}}
+.azp-shd,.azp-chk{stroke-dasharray:60;stroke-dashoffset:0;transition:stroke-dashoffset .8s ease,filter .5s}
+.azp-chk{stroke-dasharray:20}
+.azp-card:hover .azp-shd{animation:azpDraw .9s ease both,azpBreathe 3.2s ease-in-out .9s infinite}
+.azp-card:hover .azp-chk{animation:azpDraw .6s ease .25s both}
+@keyframes azpDraw{from{stroke-dashoffset:60}to{stroke-dashoffset:0}}
+@keyframes azpBreathe{50%{filter:drop-shadow(0 0 10px rgba(255,199,44,.65))}}
+@media (prefers-reduced-motion:reduce){.azp-card{opacity:1!important;transform:none!important;transition:none!important}
+ .azp-ring::before,.azp-target i,.azp-globe,.azp-gear{animation:none!important}
+ .azp-card::before{transform:scaleX(1)!important}}
+.azp-map{position:absolute;inset:-3% -2%;width:104%;height:106%;z-index:-1;pointer-events:none;opacity:.6;overflow:visible}
+.azp-map .azp-dots circle{fill:rgba(255,199,44,.2)}
+.azp-map path.azp-rt{fill:none;stroke:rgba(255,199,44,.26);stroke-width:1.2;stroke-dasharray:5 9;animation:azpDash 1.9s linear infinite}
+@keyframes azpDash{to{stroke-dashoffset:-28}}
+.azp-map circle.azp-dot{fill:#FFC72C;filter:drop-shadow(0 0 4px rgba(255,199,44,.85))}
+.azp-plane path{fill:#FFE5A3;filter:drop-shadow(0 0 6px rgba(255,199,44,.7))}
+@media (prefers-reduced-motion:reduce){.azp-map path.azp-rt{animation:none}}

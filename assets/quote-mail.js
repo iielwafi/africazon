@@ -108,6 +108,7 @@
 
   document.addEventListener("click", function (e) {
     var btn = e.target.closest ? e.target.closest("a, button") : null;
+    if (document.querySelector("main.connect") && !btn?.closest(".qform")) return;
     if (!isSendBtn(btn)) return;
 
     e.preventDefault();
@@ -206,6 +207,7 @@
     if (!a) return;
     var txt = (a.textContent || "").toLowerCase();
     var href = a.getAttribute("href") || "";
+    if (document.querySelector("main.connect") && !a?.closest(".qform")) return;
     if (!/whatsapp/.test(txt) && !/wa\.me|whatsapp\.com/.test(href)) return;
 
     var body = JSON.stringify(collect());

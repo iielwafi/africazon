@@ -1,0 +1,5 @@
+.about__badge{position:absolute!important;top:16px!important;right:16px!important;left:auto!important;bottom:auto!important;width:auto!important;min-width:0!important;max-width:none!important;margin:0!important;padding:10px 14px!important;border-radius:14px!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:3px!important;text-align:center!important;z-index:6!important;box-shadow:0 12px 30px rgba(0,0,0,.42)!important;animation:azBfloat 6.5s ease-in-out infinite!important;}
+.about__badge .azb-num{font-size:21px!important;line-height:1!important;font-weight:800!important;color:#06101f!important;}
+.about__badge .azb-sub{font-size:7.5px!important;line-height:1.4!important;letter-spacing:.1em!important;font-weight:700!important;text-transform:uppercase!important;color:#06101f!important;max-width:132px!important;}
+.az-ico{display:none!important}
+@media (max-width:760px){.about__badge{top:10px!important;right:10px!important;padding:8px 11px!important;}.about__badge .azb-num{font-size:18px!important;}.about__badge .azb-sub{font-size:6.8px!important;max-width:112px!important;}}
