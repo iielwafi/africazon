@@ -2,6 +2,11 @@
 (function () {
   'use strict';
   var D = document, W = window;
+  if (location.hash === '#welcome') {
+    D.documentElement.classList.add('is-loaded');
+    D.body.classList.add('is-loaded');
+    return;
+  }
   if (W.__azl) return;
   W.__azl = true;
 
@@ -162,7 +167,7 @@ html.azl-lock,html.azl-lock body{overflow:hidden!important}
       root.classList.add('is-done');
       root.style.opacity = '0';
       root.style.pointerEvents = 'none';
-      html.classList.remove('azl-lock');
+      html.classList.remove('azl-lock','az-loading');
       uncloak();
       html.classList.add('is-loaded');
       body.classList.add('is-loaded');

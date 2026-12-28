@@ -12,7 +12,7 @@
  let index=0,timer,words,items;
  const gallery=Array.from({length:12},(_,i)=>{
    const b=document.createElement('button');
-   b.innerHTML='<img alt="" loading="lazy" src="assets/destinations/'+(i+1)+'.jpg"><span></span>';
+   b.innerHTML='<img alt="" loading="lazy" src="assets/destinations/'+(i+1)+'.jpg?v=2"><span></span>';
    b.onclick=()=>{choose(i,true);el('board').scrollIntoView({behavior:reduced?'instant':'smooth'})};
    reel.append(b);return b;
  });
@@ -45,12 +45,14 @@
    el('country').textContent=el('arrival').textContent=data.name;
    el('number').textContent='MA   /   '+String(index+1).padStart(2,'0')+' — 12';
    el('origin').textContent=data.origin;
-   el('landmark').src='assets/destinations/'+(index+1)+'.jpg';
+   el('landmark').src='assets/destinations/'+(index+1)+'.jpg?v=2';
    el('modes').replaceChildren(...data.sol.map(t=>{const chip=document.createElement('span');chip.textContent=t;return chip}));
    if(!reduced)el('landmark').animate([{opacity:.2,transform:'scale(1.1)'},{opacity:1,transform:'none'}],{duration:850});
  }
  function translate(){
    const lang=document.documentElement.lang;
+   const credits=el('photo-credits');
+   if(credits)credits.textContent=({fr:'Crédits photos',es:'Créditos de las fotos'})[lang]||'Photo credits';
    words=strings[lang]||strings.en;
    el('headline').textContent=words[0];el('subline').textContent=words[1];
    document.querySelector('.pass h4').textContent=words[2];

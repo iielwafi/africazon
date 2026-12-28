@@ -92,7 +92,7 @@
     "contact.emailT":  "Correo electrónico",
     "contact.phoneT":  "Teléfono / WhatsApp",
     "contact.hoursT":  "Horario de apertura",
-    "contact.hours":   "Lunes – viernes: 9:00 – 18:30 · Sábado: 9:00 – 13:00"
+    "contact.hours":   "Lunes: 08:00 – 19:30 · Martes – viernes: 9:00 – 18:30 · Sábado y domingo: servicio de guardia las 24 horas"
   };
 
   function lang() {

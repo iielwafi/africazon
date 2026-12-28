@@ -120,8 +120,36 @@
 </dialog>`;
 
   /* ---------- 2. Formulaire de devis (utilisé dans le modal et sur Contact) ---------- */
+  // Interior length, width and height (m), payload and EUR pallet capacity.
+  const vehicles = [
+    ["T1", 1.8, 1.2, 1.2, "800 kg", "1"],
+    ["T2", 3, 1.4, 1.8, "1.2 t", "2–3"],
+    ["T3", 4.2, 2.1, 2.1, "1.5 t", "6–8"],
+    ["T4", 6.2, 2.3, 2.1, "4 t", "10–12"],
+    ["T5", 7.5, 2.45, 2.5, "10 t", "12–14"],
+    ["S/R", 13.7, 2.4, 2.7, "24 t", "33"],
+    ["S/R Mega", 13.7, 2.4, 3, "24 t", "34"]
+  ];
+  function updateEquipment(select) {
+    const local = value => lang === "en" ? String(value) : String(value).replace(".", ",");
+    const units = {en:["pallet","pallets"],fr:["palette","palettes"],es:["palé","palés"]}[lang];
+    const details = select.closest(".field").querySelector(".equipment-spec");
+    details.hidden = true;
+    details.textContent = "";
+    for (const option of select.querySelectorAll("[data-vehicle]")) {
+      const [code, length, width, height, payload, count] = vehicles[option.dataset.vehicle];
+      const capacity = count + " " + units[count === "1" ? 0 : 1] + " EUR";
+      const dimensions = [length,width,height].map(local).join(" × ") + " m";
+      option.textContent = code + " · " + local(payload) + " · " + capacity;
+      if (option.selected) {
+        details.textContent = ({en:"L × W × H",fr:"L × l × H",es:"Largo × ancho × alto"})[lang] + " · " + dimensions;
+        details.hidden = false;
+      }
+    }
+  }
   const QFORM = `
 <form class="form qform" novalidate>
+  <input name="website" type="text" hidden tabindex="-1" autocomplete="off" aria-hidden="true">
   <h2 class="qform__title" data-t="q.title">Request a Freight Quote</h2>
   <p class="qform__sub" data-t="q.sub">Tell us about your shipment.</p>
   <div class="field">
@@ -140,6 +168,7 @@
     <div class="field"><label><span data-t="q.equip">Equipment</span>
       <select name="equipment" data-label="q.equip">
         <option value="" data-t="q.equipSel">Select equipment</option>
+        ${vehicles.map(([code], i) => `<option value="${code}" data-vehicle="${i}">${code}</option>`).join("")}
         <option data-t="q.e1">Express Van 3.5T</option>
         <option data-t="q.e2">Light Truck 7.5T</option>
         <option data-t="q.e3">Semi-Trailer</option>
@@ -147,7 +176,7 @@
         <option data-t="q.e5">40' Container</option>
         <option data-t="q.e6">Other / To be advised</option>
       </select>
-    </label></div>
+    </label><small class="equipment-spec" aria-live="polite" style="color:#ffcf47;line-height:1.5" hidden></small></div>
     <div class="field"><label><span data-t="q.date">Loading date</span><input type="date" name="date" data-label="q.date"></label></div>
   </div>
   <div class="form__row">
@@ -212,9 +241,12 @@
     </table>`;
 
   /* ---------- 6. Langues ---------- */
+  const equipmentFields = $$('.qform select[name="equipment"]');
+  equipmentFields.forEach(select => select.addEventListener("change", () => updateEquipment(select)));
   function applyLang(code) {
     lang = LANGS.includes(code) ? code : "en";
     document.documentElement.lang = lang;
+    equipmentFields.forEach(updateEquipment);
     $$("[data-t]").forEach((el) => { el.textContent = t(el.dataset.t); });
     $$("[data-ta]").forEach((el) => { el.setAttribute("alt", t(el.dataset.ta)); });
     $$("[data-aria]").forEach((el) => { el.setAttribute("aria-label", t(el.dataset.aria)); });
@@ -235,7 +267,7 @@
   /* ---------- 7. Lien de navigation actif ---------- */
   const page = (location.pathname.split("/").pop() || "index.html").toLowerCase();
   $$(".nav a, .drawer .dlink").forEach((a) => {
-    if (a.getAttribute("href").toLowerCase() === page) a.classList.add("active");
+    if (a.getAttribute("href").toLowerCase() === (page.includes(".") ? page : page + ".html")) a.classList.add("active");
   });
 
   /* ---------- 8. Menu mobile ---------- */

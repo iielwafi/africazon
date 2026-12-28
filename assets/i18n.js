@@ -4,11 +4,11 @@
    ============================================================ */
 window.AZ_I18N = {
   /* ---------- Métadonnées ---------- */
-  "meta.home": ["AFRICAZON LOGISTICS — Connecting Africa to the World", "AFRICAZON LOGISTICS — Connecter l'Afrique au monde", "AFRICAZON LOGISTICS — Conectăm Africa la lume"],
-  "meta.services": ["Our Services — AFRICAZON LOGISTICS", "Nos services — AFRICAZON LOGISTICS", "Serviciile noastre — AFRICAZON LOGISTICS"],
-  "meta.about": ["About Us — AFRICAZON LOGISTICS", "À propos — AFRICAZON LOGISTICS", "Despre noi — AFRICAZON LOGISTICS"],
-  "meta.network": ["Our Network — AFRICAZON LOGISTICS", "Notre réseau — AFRICAZON LOGISTICS", "Rețeaua noastră — AFRICAZON LOGISTICS"],
-  "meta.contact": ["Contact — AFRICAZON LOGISTICS", "Contact — AFRICAZON LOGISTICS", "Contact — AFRICAZON LOGISTICS"],
+  "meta.home": ["Freight Forwarding in Tangier, Morocco | Africazon Logistics", "AFRICAZON LOGISTICS — Connecter l'Afrique au monde", "AFRICAZON LOGISTICS — Conectăm Africa la lume"],
+  "meta.services": ["Road, Sea and Air Freight Services in Morocco | Africazon Logistics", "Nos services — AFRICAZON LOGISTICS", "Serviciile noastre — AFRICAZON LOGISTICS"],
+  "meta.about": ["About Our Logistics Company in Tangier | Africazon Logistics", "À propos — AFRICAZON LOGISTICS", "Despre noi — AFRICAZON LOGISTICS"],
+  "meta.network": ["Freight Routes from Morocco to Europe and Beyond | Africazon Logistics", "Notre réseau — AFRICAZON LOGISTICS", "Rețeaua noastră — AFRICAZON LOGISTICS"],
+  "meta.contact": ["Contact Our Tangier Team for a Freight Quote | Africazon Logistics", "Contact — AFRICAZON LOGISTICS", "Contact — AFRICAZON LOGISTICS"],
 
   /* ---------- Navigation & interface ---------- */
   "nav.home": ["Home", "Accueil", "Acasă"],
@@ -205,7 +205,7 @@ window.AZ_I18N = {
   "contact.phoneT": ["Phone / WhatsApp", "Téléphone / WhatsApp", "Telefon / WhatsApp"],
   "contact.emailT": ["E-mail", "E-mail", "E-mail"],
   "contact.hoursT": ["Opening hours", "Horaires", "Program"],
-  "contact.hours": ["Monday – Friday: 9:00 – 18:30 · Saturday: 9:00 – 13:00", "Lundi – Vendredi : 9h00 – 18h30 · Samedi : 9h00 – 13h00", "Luni – Vineri: 9:00 – 18:30 · Sâmbătă: 9:00 – 13:00"],
+  "contact.hours": ["Monday: 08:00 – 19:30 · Tuesday – Friday: 9:00 – 18:30 · Saturday & Sunday: 24-hour on-call support", "Lundi : 08h00 – 19h30 · Mardi – Vendredi : 9h00 – 18h30 · Samedi et dimanche : permanence 24h/24", "Lunes: 08:00 – 19:30 · Martes – viernes: 9:00 – 18:30 · Sábado y domingo: servicio de guardia las 24 horas"],
 
   /* ---------- Devis fret ---------- */
   "q.title": ["Request a Freight Quote", "Demande de devis fret", "Solicitare ofertă transport"],

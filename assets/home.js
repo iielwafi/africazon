@@ -2,19 +2,6 @@
 (function () {
   "use strict";
 
-  /* 1. Image de secours si une source distante échoue */
-  function setupFallbacks() {
-    document.querySelectorAll("img[data-fallback]").forEach(function (img) {
-      var fb = img.getAttribute("data-fallback");
-      if (!fb) return;
-      var swap = function () {
-        if (img.getAttribute("src") !== fb) img.setAttribute("src", fb);
-      };
-      img.addEventListener("error", swap, { once: true });
-      if (img.complete && img.naturalWidth === 0) swap();
-    });
-  }
-
   /* 2. Slider du hero : fondu enchaîné toutes les 5,5 s */
   function initHeroSlider() {
     var slides = document.querySelectorAll(".hero__slide");
@@ -65,7 +52,6 @@
   }
 
   function init() {
-    setupFallbacks();
     initHeroSlider();
   }
 
