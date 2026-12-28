@@ -243,9 +243,20 @@
   /* ---------- 6. Langues ---------- */
   const equipmentFields = $$('.qform select[name="equipment"]');
   equipmentFields.forEach(select => select.addEventListener("change", () => updateEquipment(select)));
+  const pageKey = document.documentElement.dataset.pageKey;
+  const frenchPage = pageKey && document.documentElement.lang === 'fr';
+  const originalTitle = document.title;
   function applyLang(code) {
     lang = LANGS.includes(code) ? code : "en";
     document.documentElement.lang = lang;
+    if (pageKey) {
+      $('a[href]').forEach(a => {
+        const href = a.getAttribute('href');
+        if (/^(fr-)?(index|about|services|network|contact)\.html([?#]|$)/.test(href))
+          a.setAttribute('href', (lang === 'fr' ? 'fr-' : '') + href.replace(/^fr-/, ''));
+      });
+      if (frenchPage) document.title = lang === 'fr' ? originalTitle : t('meta.' + (pageKey === 'index' ? 'home' : pageKey));
+    }
     equipmentFields.forEach(updateEquipment);
     $$("[data-t]").forEach((el) => { el.textContent = t(el.dataset.t); });
     $$("[data-ta]").forEach((el) => { el.setAttribute("alt", t(el.dataset.ta)); });
@@ -259,13 +270,19 @@
     });
     try { localStorage.setItem("az-lang", lang); } catch (e) { /* stockage indisponible */ }
   }
-  $$(".lang button").forEach((b) => b.addEventListener("click", () => applyLang(b.dataset.lang)));
+  $$(".lang button").forEach((b) => b.addEventListener("click", () => {
+    applyLang(b.dataset.lang);
+    if(pageKey && /^https?:$/.test(location.protocol)){
+      const path=lang==='fr' ? 'fr-'+pageKey+'.html' : pageKey==='index' ? './' : pageKey+'.html';
+      history.replaceState(history.state,'',path+location.search+location.hash);
+    }
+  }));
   let saved = "en";
   try { saved = localStorage.getItem("az-lang") || "en"; } catch (e) { /* ignore */ }
-  applyLang(saved);
+  applyLang(frenchPage ? 'fr' : pageKey && saved === 'fr' ? 'en' : saved);
 
   /* ---------- 7. Lien de navigation actif ---------- */
-  const page = (location.pathname.split("/").pop() || "index.html").toLowerCase();
+  const page = pageKey ? (lang === "fr" ? "fr-" : "") + pageKey + ".html" : (location.pathname.split("/").pop() || "index.html").toLowerCase();
   $$(".nav a, .drawer .dlink").forEach((a) => {
     if (a.getAttribute("href").toLowerCase() === (page.includes(".") ? page : page + ".html")) a.classList.add("active");
   });

@@ -6,8 +6,8 @@ Object.assign(window.AZ_I18N, {
   "ix.h1a":      ["Connecting Africa", "Connecter l'Afrique", "Conectăm Africa"],
   "ix.h1b":      ["to the World.", "au monde.", "la lume."],
   "ix.slogan":   [
-    "Reliable transport. Intelligent logistics. Global reach.",
-    "Transport fiable. Logistique intelligente. Portée mondiale.",
+    "Road, sea and air freight from Tangier, Morocco.",
+    "Transport routier, maritime et aérien depuis Tanger, au Maroc.",
     "Transport fiabil. Logistică inteligentă. Acoperire globală."
   ],
   "ix.badgeSub": ["20+ years of experience", "20+ ans d'expérience", "20+ ani de experiență"],

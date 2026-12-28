@@ -1,8 +1,7 @@
 import { mkdirSync, copyFileSync, readFileSync, writeFileSync, readdirSync, existsSync } from 'node:fs';
 
 const preview = 'https://africazonlogistics.netlify.app';
-const primary = process.env.URL?.replace(/\/$/, '');
-const origin = ['https://africazonlogistics.com','https://www.africazonlogistics.com'].includes(primary) ? primary : preview;
+const origin = 'https://africazonlogistics.com';
 const pages = ['index','about','services','network','contact','launch'];
 mkdirSync('dist/assets',{recursive:true});
 for(const file of [...pages.map(p=>p+'.html'),'_headers','robots.txt','sitemap.xml']){
@@ -24,3 +23,5 @@ for(const page of pages){
   }
 }
 console.log('Public site built for '+origin);
+
+await import('./seo.mjs');
