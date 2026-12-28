@@ -26,17 +26,18 @@
     const form = button?.closest('form.qform');
     if (!form || location.protocol === 'file:') return;
     const action = button.dataset.qact;
-    if (action !== 'mail' && action !== 'wa') return;
+    if (action !== 'mail') return;
     if (!form.checkValidity()) return; // site.js displays the validation message.
     if (action === 'mail') {
       event.preventDefault();
       event.stopImmediatePropagation();
     }
 
+    form.querySelector('.quote-recovery')?.remove();
     const data = Object.fromEntries(new FormData(form));
     const equipment = form.elements.equipment;
     if (equipment.value) data.equipment = equipment.selectedOptions[0].textContent;
-    data.channel = action === 'wa' ? 'whatsapp' : 'email';
+    data.channel = 'email';
     const json = JSON.stringify(data);
     const now = Date.now();
     const previous = lastSent.get(button);
@@ -48,14 +49,43 @@
       es: ['Enviando…','Solicitud enviada para su tramitación.', 'Recepción sin confirmar. Usa WhatsApp o contact@africazonlogistics.com.']
     };
     const status = messages[document.documentElement.lang] || messages.en;
-    if (action === 'mail') setStatus(button,status[0],'warn');
-    fetch('/api/quote',{method:'POST', headers:{'Content-Type':'application/json'},body:json,keepalive:true})
+    button.disabled = true;
+    setStatus(button,status[0],'warn');
+    fetch('/api/quote',{method:'POST', headers:{'Content-Type':'application/json'},body:json,signal:AbortSignal.timeout(15000)})
       .then(response=>{
         if(response.status !== 202) throw Error();
         if(action === 'mail') setStatus(button,status[1],'ok');
       }).catch(()=>{
         lastSent.delete(button);
-        if(action === 'mail') setStatus(button,status[2],'err');
+        const lang = document.documentElement.lang;
+        const labels = ({
+          fr: ['Envoi non confirmé. Pour envoyer manuellement, ouvrez le brouillon puis cliquez sur Envoyer.', 'Ouvrir ma messagerie', 'Ouvrir Gmail'],
+          es: ['Envío sin confirmar. Para enviar manualmente, abre el borrador y pulsa Enviar.', 'Abrir correo', 'Abrir Gmail'],
+          en: ['Delivery unconfirmed. To send manually, open the draft and press Send.', 'Open email app', 'Open Gmail']
+        })[lang] || ['Delivery unconfirmed. Open the draft and press Send.', 'Open email app', 'Open Gmail'];
+        setStatus(button,labels[0],'warn');
+        const box = document.createElement('div');
+        box.className = 'quote-recovery';
+        box.style.cssText='display:flex;flex-wrap:wrap;gap:10px;margin-top:10px;align-items:center';
+        const recipient='contact@africazonlogistics.com';
+        const subject=encodeURIComponent('Africazon Logistics — '+data.origin+' → '+data.destination);
+        const body=encodeURIComponent(Array.from(form.querySelectorAll('[data-label]'))
+          .filter(el=>data[el.name]).map(el=> (el.closest('label')?.querySelector('[data-t]')?.textContent || el.name)+': '+data[el.name]).join('\n'));
+        const urls=['mailto:'+recipient+'?subject='+subject+'&body='+body,
+          'https://mail.google.com/mail/?view=cm&fs=1&to='+recipient+'&su='+subject+'&body='+body];
+        urls.forEach((url,i)=>{
+          const a=document.createElement('a');
+          a.className='btn '+(i?'btn--ghost':'btn--gold');
+          a.href=url;
+          a.textContent=labels[i+1];
+          if(i){a.target='_blank';a.rel='noopener noreferrer';}
+          box.append(a);
+        });
+        box.append(recipient);
+        form.append(box);
+        box.scrollIntoView({block:'nearest'});
+      }).finally(()=>{
+        button.disabled=false;
       });
   }, true);
 })();
