@@ -250,7 +250,7 @@
     lang = LANGS.includes(code) ? code : "en";
     document.documentElement.lang = lang;
     if (pageKey) {
-      $('a[href]').forEach(a => {
+      $$('a[href]').forEach(a => {
         const href = a.getAttribute('href');
         if (/^(fr-)?(index|about|services|network|contact)\.html([?#]|$)/.test(href))
           a.setAttribute('href', (lang === 'fr' ? 'fr-' : '') + href.replace(/^fr-/, ''));
