@@ -50,6 +50,7 @@
         if (response.status !== 202) throw Error();
         lastSent.set(button,{json,time:Date.now()});
         setStatus(button,status[1],'ok');
+        document.dispatchEvent(new Event('az:quote-confirmed'));
       }).catch(()=>setStatus(button,status[2],'err'))
       .finally(()=>{button.disabled=false;});
   }, true);

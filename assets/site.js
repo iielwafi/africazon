@@ -427,6 +427,7 @@
     if (act === "copy") {
       copyText(text).then((ok) => showStatus(form, t(ok ? "q.copied" : "q.err")));
     } else if (act === "wa") {
+      document.dispatchEvent(new Event('az:wa-quote'));
       window.open(`https://wa.me/${WA}?text=${encodeURIComponent(text)}`, "_blank", "noopener");
     } else if (act === "mail") {
       location.href = `mailto:${MAIL}?subject=${encodeURIComponent(t("q.title") + " — AFRICAZON LOGISTICS")}&body=${encodeURIComponent(text)}`;

@@ -42,6 +42,10 @@ for(const [p,[frTitle,frDesc]] of Object.entries(pages)){
   html=html.replace(/(<(?:header|div) id="site-header">)(?:<noscript>.*?<\/noscript>)?/, '$1<nav>'+nav+'</nav>');
   if(p==='index')html=html.replace('</head>','<script type="application/ld+json">'+JSON.stringify({'@context':'https://schema.org','@type':'WebSite',name:'Africazon Logistics',url:origin+'/'})+'</script>\n</head>');
   if(p==='services' && !html.includes(esc(dict['s1.desc'][i])))throw Error('Missing service text');
+  html=html.replace('</head>','<link rel="stylesheet" href="assets/analytics.css?v=1"></head>')
+    .replace('assets/site.js?v=seo1','assets/site.js?v=seo2')
+    .replace('assets/quote-mail.js?v=6','assets/quote-mail.js?v=7')
+    .replace('</body>','<script defer src="assets/analytics.js?v=1"></script></body>');
   writeFileSync('dist/'+(path(p,fr)||'index.html'),html);
   urls.push(url);
  }

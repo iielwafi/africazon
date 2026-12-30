@@ -1,0 +1,7 @@
+#az-consent{position:fixed;z-index:100000;bottom:16px;left:50%;transform:translateX(-50%);width:min(92vw,600px);box-sizing:border-box;padding:18px 22px;border:1px solid #385274;border-radius:18px;background:#0a1933;color:white;box-shadow:0 12px 42px #0007;font:15px/1.5 Inter,sans-serif}
+#az-consent[hidden]{display:none}
+#az-consent strong{color:#ffca35}
+#az-consent p{margin:6px 0 14px;color:#dee8fb;font-size:14px}
+#az-consent div{display:flex;gap:12px}
+#az-consent button{flex:1;border-radius:12px;border:1px solid #ffc432;background:#ffc432;color:#091731;cursor:pointer;padding:11px;font-weight:700}
+#az-cookie-settings{display:block;margin:0 auto;padding:14px;background:transparent;color:#b8ceec;border:none;cursor:pointer;text-decoration:underline}
