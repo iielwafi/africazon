@@ -26,6 +26,7 @@ for(const [p,[frTitle,frDesc]] of Object.entries(pages)){
   let html=source.replace(/<html lang="en">/,'<html lang="'+(fr?'fr':'en')+'" data-page-key="'+p+'">')
     .replace(/<link rel="canonical"[^>]+>/,'<link rel="canonical" href="'+url+'">\n'+links)
     .replace(/<meta property="og:url"[^>]+>/,'<meta property="og:url" content="'+url+'">')
+    .replace('assets/i18n.js?v=2','assets/i18n.js?v=3')
     .replace('assets/i18n-index.js?v=3','assets/i18n-index.js?v=4')
     .replace(/(data-w="([^"]+)">)[^<]*/g,(all,start,key)=>start+esc(stats[fr?'fr':'en'][key]))
     .replace('assets/site.js?v=4','assets/site.js?v=seo1')

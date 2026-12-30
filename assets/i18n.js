@@ -3,6 +3,13 @@
    Format : "clé": [English, Français, Română]
    ============================================================ */
 window.AZ_I18N = {
+  "route.guide0": ["Freight from Morocco to Europe","Transport de marchandises du Maroc vers l’Europe","Transporte de mercancías de Marruecos a Europa"],
+  "route.guide1": ["Groupage or a full truck?","Groupage ou camion complet ?","¿Grupaje o camión completo?"],
+  "route.guide2": ["For a few pallets from Tangier to Spain or France, ask about groupage. Your goods share truck space with other shipments. If the load cannot be stacked or needs its own vehicle, ask for a dedicated truck quote too.","Pour quelques palettes de Tanger vers l’Espagne ou la France, pensez au groupage. Vos marchandises partagent le camion avec d’autres envois. Si vos palettes ne sont pas gerbables ou si vous avez besoin d’un véhicule dédié, demandez aussi un devis pour un camion complet.","Para enviar unos palés de Tánger a España o Francia, consulta la opción de grupaje. Tu carga comparte camión con otros envíos. Si los palés no son apilables o necesitas un vehículo exclusivo, pide también un presupuesto de camión completo."],
+  "route.guide3": ["Urgent delivery","Livraison urgente","Entrega urgente"],
+  "route.guide4": ["Give us the earliest pickup time and the delivery deadline. For urgent parts, include the dimensions and weight of each package so our team can compare a dedicated van with air freight.","Indiquez l’heure à partir de laquelle la marchandise est prête et la date limite de livraison. Pour des pièces urgentes, précisez le poids et les dimensions de chaque colis afin de comparer le transport express en utilitaire dédié et le fret aérien.","Indica cuándo estará lista la mercancía y el plazo de entrega. Para piezas urgentes, incluye el peso y las dimensiones de cada bulto para comparar una furgoneta exclusiva con el transporte aéreo."],
+  "route.guide5": ["Explore freight routes","Voir les liaisons de transport","Ver rutas de transporte"],
+  "route.guide6": ["Contact our Tangier team","Contacter notre équipe à Tanger","Contactar con nuestro equipo en Tánger"],
   /* ---------- Métadonnées ---------- */
   "meta.home": ["Freight Forwarding in Tangier, Morocco | Africazon Logistics", "AFRICAZON LOGISTICS — Connecter l'Afrique au monde", "AFRICAZON LOGISTICS — Conectăm Africa la lume"],
   "meta.services": ["Road, Sea and Air Freight Services in Morocco | Africazon Logistics", "Nos services — AFRICAZON LOGISTICS", "Serviciile noastre — AFRICAZON LOGISTICS"],
