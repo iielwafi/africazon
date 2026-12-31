@@ -1,0 +1,22 @@
+AFRICAZON CONTROL TOWER
+Présentation du concept
+
+Africazon Control Tower est une idée de tableau de bord interactif pour
+visualiser des trajets de transport entre le Maroc et l’Europe.
+
+La démonstration proposée utilise des données fictives. Sur une carte,
+le visiteur choisit un trajet, par exemple Tanger – Madrid, puis explore
+les étapes du parcours et compare les volumes sur différentes périodes.
+Les lignes de la carte représentent des itinéraires illustratifs, sans
+géolocalisation en temps réel.
+
+Trois vues sont envisagées pour la démonstration
+- Une carte interactive des trajets.
+- Un calendrier des départs et des arrivées.
+- Une synthèse mensuelle avec des graphiques et un export PDF.
+
+L’interface reprend le bleu marine et le doré d’Africazon Logistics.
+Elle est pensée pour une consultation en français sur ordinateur et
+sur téléphone.
+
+Cette note décrit une proposition de prototype.
