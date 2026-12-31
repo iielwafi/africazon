@@ -1,0 +1,93 @@
+#winter, #winter * { pointer-events:none; }
+#winter i {
+  position:fixed; top:-10px; z-index:20; aspect-ratio:1;
+  border-radius:50%; background:white; box-shadow:0 0 5px #cfebff;
+  animation:winter-fall linear infinite;
+}
+@keyframes winter-fall {
+  0% {transform:translate(-2vw,0)}
+  45% {transform:translate(3vw,47vh)}
+  100% {transform:translate(-1vw,calc(100vh + 20px))}
+}
+#winter .ornaments {
+  position:absolute; top:0; right:8%; z-index:21;
+  display:flex; gap:2vw; align-items:flex-start;
+  font-size:clamp(44px,5vw,82px);
+}
+#winter b {
+  position:relative; margin-top:19vh; width:1em; height:1em;
+  border-radius:50%; color:#fff2c6; text-align:center;
+  font:normal 1em/1 'Segoe UI Symbol',sans-serif;
+  background:radial-gradient(circle at 30% 22%,#ffcfb7,#c52e39 26%,#730c22 72%,#dc6554);
+  box-shadow:inset 0 0 0 1px #fff6,0 6px 18px #00163240;
+}
+#winter b::before,#winter b::after {
+  content:''; position:absolute; bottom:100%; left:50%;
+  width:1px; height:40vh; background:#ffdf93;
+}
+#winter b::after {width:22%; left:39%; height:11%; border-radius:3px 3px 0 0}
+#winter b:nth-child(2) {
+  margin-top:26vh; font-size:1.28em;
+  background:radial-gradient(circle at 30% 22%,#ffffea,#efc36c 30%,#a3681c 72%,#ffd481);
+}
+#winter b:last-child {margin-top:16vh; font-size:.74em}
+@media(max-width:760px),(max-height:550px) {
+  #winter i:nth-child(even),#winter b:not(:first-child) {display:none}
+  #winter b:first-child {margin-top:96px;font-size:36px}
+}
+@media(prefers-reduced-motion:reduce) {#winter i {display:none}}
+#winter .snow-bank {
+  position:fixed; bottom:-1px; left:0; width:100%; height:min(4vw,44px);
+  z-index:9999; filter:drop-shadow(0 -2px 4px #395b8144);
+}
+#winter .snow-top {
+  top:-1px; bottom:auto; transform:rotate(180deg); height:min(2vw,21px);
+}
+#winter b svg {
+  position:absolute; width:91%; left:4.5%; top:-7%;
+  filter:drop-shadow(0 2px 1px #461b2444);
+}
+#winter b:nth-child(2) svg {transform:rotate(-7deg)}
+#winter b:last-child svg {transform:rotate(8deg)}
+
+/* Evergreen wire and softly glowing glass bulbs */
+#winter .festoon {
+  position:fixed; z-index:890; inset:var(--header-h,84px) 0 auto;
+  display:flex; height:clamp(12px,1.4vw,21px);
+}
+#winter.launch-winter .festoon {top:0}
+#winter .festoon div {position:relative; flex:1}
+#winter .festoon svg {display:block; width:100%; height:100%; overflow:visible}
+#winter .festoon span {
+  position:absolute; width:clamp(5px,.56vw,9px); aspect-ratio: .72;
+  margin-top:3px; border-radius:45% 45% 60% 60%;
+  background:radial-gradient(ellipse at 42% 55%,white 8%, currentColor 68%);
+  box-shadow:0 0 5px currentColor,0 0 13px 2px currentColor;
+  animation:winter-glow 3.6s ease-in-out infinite alternate;
+}
+#winter .festoon span::before {
+  content:''; position:absolute; bottom:87%; left:12%; width:76%; height:4px;
+  border-radius:1px; background:#38372e;
+}
+@keyframes winter-glow {from {opacity:.68} to {opacity:1}}
+#winter::before,#winter::after {
+  content:''; position:fixed; inset:0 auto 0 0; width:clamp(5px,1vw,16px);
+  z-index:901; background:linear-gradient(90deg,#f6fdff,#e2f5ff66 44%,transparent);
+  clip-path:polygon(0 0,100% 0,34% 8%,75% 13%,30% 23%,67% 29%,22% 42%,55% 53%,24% 65%,86% 79%,38% 86%,100% 100%,0 100%);
+}
+#winter::after {left:auto;right:0; transform:rotate(180deg)}
+#winter .snow-bank {height:min(4vw,32px)}
+#winter .snow-top {height:min(2vw,14px)}
+#winter.compact .ornaments {right:2%;font-size:36px;gap:1vw}
+#winter.compact b {margin-top:calc(var(--header-h,84px) + 43px)}
+#winter.compact b:nth-child(2) {margin-top:calc(var(--header-h,84px) + 82px)}
+#winter.compact b:last-child {margin-top:calc(var(--header-h,84px) + 26px)}
+@media(max-width:1100px) {
+  #winter .festoon div:nth-child(n+5) {display:none}
+}
+@media(max-width:760px),(max-height:550px) {
+  #winter .festoon div:nth-child(n+3) {display:none}
+  #winter .ornaments {right:4%}
+  #winter .ornaments b:first-child {margin-top:calc(var(--header-h,84px) + 32px);font-size:32px}
+}
+@media(prefers-reduced-motion:reduce) {#winter .festoon span {animation:none}}
